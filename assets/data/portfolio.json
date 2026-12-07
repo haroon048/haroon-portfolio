@@ -113,6 +113,34 @@
         "Provider",
         "Firebase"
       ]
+    },
+    {
+      "title": "Sparkplate",
+      "category": "Food App",
+      "description": "A food app built with Flutter and a Firebase backend.",
+      "featured": false,
+      "image": "",
+      "image2": "",
+      "imageLabel": "",
+      "liveUrl": "",
+      "tech": [
+        "Flutter",
+        "Firebase"
+      ]
+    },
+    {
+      "title": "ReNan",
+      "category": "Nanny Booking App",
+      "description": "A nanny booking app built with Flutter and Firebase.",
+      "featured": false,
+      "image": "",
+      "image2": "",
+      "imageLabel": "",
+      "liveUrl": "",
+      "tech": [
+        "Flutter",
+        "Firebase"
+      ]
     }
   ],
   "skills": [
@@ -169,7 +197,7 @@
   ],
   "stats": [
     {
-      "value": 5,
+      "value": 7,
       "label": "Featured projects",
       "suffix": ""
     },
@@ -190,5 +218,5 @@
       "suffix": ""
     }
   ],
-  "dataVersion": 2
+  "dataVersion": 3
 }

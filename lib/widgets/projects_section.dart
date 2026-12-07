@@ -27,7 +27,7 @@ class ProjectsSection extends StatelessWidget {
               const SectionTitle(
                 kicker: 'Projects',
                 title: 'Featured work',
-                subtitle: 'Five real Flutter products — AI, e-commerce, field operations and personal finance, built with Firebase backends and clean Provider architecture.',
+                subtitle: 'Seven real Flutter products — AI, e-commerce, field operations, personal finance, food and booking, built with Firebase backends and clean Provider architecture.',
               ),
               const SizedBox(height: 28),
               if (projects.isNotEmpty)

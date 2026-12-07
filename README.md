@@ -110,7 +110,8 @@ hosted.
 
 Only real screenshots were used. Nothing was generated as a fake
 screenshot. The featured projects are exactly TOMATODOC, ShopNest, LUXORA,
-FieldProof and Expense Tracker.
+FieldProof, Expense Tracker, Sparkplate and ReNan. Sparkplate and ReNan are
+name-only cards with no screenshot and no link, as requested.
 
 | Project | Image used | Source |
 |---|---|---|
@@ -119,6 +120,8 @@ FieldProof and Expense Tracker.
 | LUXORA | `luxora_home.jpg`, `luxora_categories.jpg` | Real app screenshots recovered from the old portfolio repo history (commit `3607d55`) |
 | FieldProof | `fieldproof_home.jpg` | Real app screenshot recovered from the old portfolio repo history (commit `3607d55`) |
 | Expense Tracker | `expense_home.png` | Real app screenshot recovered from the old portfolio repo history (commit `3607d55`) |
+| Sparkplate | None | Name-only card, no screenshot and no link |
+| ReNan | None | Name-only card, no screenshot and no link |
 | Profile photo | `profile.png` | Haroon's real LinkedIn DP |
 
 If you add a real screenshot later, put the file in `assets/images/`,
@@ -133,8 +136,8 @@ config in `lib/firebase_options.dart` is the real config from the console.
 
 The rules in `firestore.rules` were published in the Firebase Console on
 7 Dec 2026. The first admin login seeds the live document if needed, and
-every later edit is live. Bundled data is version 2: if the live document
-still holds the older project list, the portfolio displays the new five
+every later edit is live. Bundled data is version 3: if the live document
+still holds an older project list, the portfolio displays the new seven
 projects immediately and the next admin login saves that migration live,
 keeping profile and skills edits.
 

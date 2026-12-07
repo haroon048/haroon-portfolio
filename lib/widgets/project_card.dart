@@ -97,13 +97,43 @@ class _ProjectCardState extends State<ProjectCard> {
           ),
           if (project.image.isEmpty)
             Center(
-              child: Text(
-                project.title.isEmpty ? '?' : project.title[0],
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 64,
-                  fontWeight: FontWeight.w900,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Container(
+                    width: 92,
+                    height: 92,
+                    decoration: BoxDecoration(
+                      gradient: AppTheme.accentGradient,
+                      borderRadius: BorderRadius.circular(28),
+                      boxShadow: const <BoxShadow>[
+                        BoxShadow(
+                          color: Color(0x402DD4BF),
+                          blurRadius: 28,
+                          offset: Offset(0, 12),
+                        ),
+                      ],
+                    ),
+                    child: Icon(
+                      project.category.contains('Food')
+                          ? Icons.restaurant
+                          : project.category.contains('Nanny')
+                          ? Icons.child_care
+                          : Icons.apps,
+                      color: const Color(0xFF04211D),
+                      size: 46,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    project.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
               ),
             )
           else
