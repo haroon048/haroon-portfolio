@@ -13,6 +13,7 @@ class PortfolioData {
     required this.skills,
     required this.projects,
     required this.experience,
+    this.dataVersion = 1,
   });
 
   factory PortfolioData.fromJsonString(String source) {
@@ -40,6 +41,7 @@ class PortfolioData {
             (dynamic e) => ExperienceItem.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
+      dataVersion: (json['dataVersion'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -48,6 +50,7 @@ class PortfolioData {
   final List<SkillItem> skills;
   final List<ProjectItem> projects;
   final List<ExperienceItem> experience;
+  final int dataVersion;
 
   PortfolioData copyWith({
     ProfileData? profile,
@@ -55,6 +58,7 @@ class PortfolioData {
     List<SkillItem>? skills,
     List<ProjectItem>? projects,
     List<ExperienceItem>? experience,
+    int? dataVersion,
   }) {
     return PortfolioData(
       profile: profile ?? this.profile,
@@ -62,6 +66,7 @@ class PortfolioData {
       skills: skills ?? this.skills,
       projects: projects ?? this.projects,
       experience: experience ?? this.experience,
+      dataVersion: dataVersion ?? this.dataVersion,
     );
   }
 
@@ -72,7 +77,20 @@ class PortfolioData {
       'skills': skills.map((SkillItem e) => e.toJson()).toList(),
       'projects': projects.map((ProjectItem e) => e.toJson()).toList(),
       'experience': experience.map((ExperienceItem e) => e.toJson()).toList(),
+      'dataVersion': dataVersion,
     };
+  }
+
+  PortfolioData migratedWith(PortfolioData bundled) {
+    if (dataVersion >= bundled.dataVersion) {
+      return this;
+    }
+    return copyWith(
+      stats: bundled.stats,
+      projects: bundled.projects,
+      experience: bundled.experience,
+      dataVersion: bundled.dataVersion,
+    );
   }
 
   String toJsonString() {

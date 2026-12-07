@@ -1,35 +1,71 @@
 import 'package:flutter/material.dart';
 
 import '../models/skill_item.dart';
+import '../theme/app_theme.dart';
 import 'fade_in.dart';
 import 'section_title.dart';
 import 'skill_bar.dart';
 
 class SkillsSection extends StatelessWidget {
   const SkillsSection({required this.skills, super.key});
-
   final List<SkillItem> skills;
+
+  IconData _icon(String category) {
+    return switch (category) {
+      'Mobile Development' => Icons.phone_iphone_outlined,
+      'Backend & Cloud' => Icons.cloud_outlined,
+      'AI & ML' => Icons.psychology_outlined,
+      _ => Icons.build_outlined,
+    };
+  }
 
   Widget _categoryCard(BuildContext context, String category) {
     final List<SkillItem> items = skills
         .where((SkillItem s) => s.category == category)
         .toList();
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(category, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 16),
-            ...items.map(
-              (SkillItem item) => Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: SkillBar(name: item.name, level: item.level),
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        gradient: AppTheme.panelGradient,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: AppTheme.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B2B33),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xFF155E63)),
+                ),
+                child: Icon(
+                  _icon(category),
+                  color: AppTheme.tealLight,
+                  size: 22,
+                ),
               ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  category,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          ...items.map(
+            (SkillItem item) => Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: SkillBar(name: item.name, level: item.level),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -40,8 +76,7 @@ class SkillsSection extends StatelessWidget {
         .map((SkillItem s) => s.category)
         .toSet()
         .toList();
-    final double width = MediaQuery.of(context).size.width;
-    final bool wide = width > 900;
+    final bool wide = MediaQuery.of(context).size.width > 900;
     final List<Widget> left = <Widget>[];
     final List<Widget> right = <Widget>[];
     for (int i = 0; i < categories.length; i++) {
@@ -52,47 +87,15 @@ class SkillsSection extends StatelessWidget {
         left.add(card);
       }
     }
-    final Widget columns = wide
-        ? Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  children: left
-                      .map(
-                        (Widget w) => Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: w,
-                        ),
-                      )
-                      .toList(),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  children: right
-                      .map(
-                        (Widget w) => Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: w,
-                        ),
-                      )
-                      .toList(),
-                ),
-              ),
-            ],
+    List<Widget> spaced(List<Widget> cards) {
+      return cards
+          .map(
+            (Widget w) =>
+                Padding(padding: const EdgeInsets.only(bottom: 18), child: w),
           )
-        : Column(
-            children: left
-                .map(
-                  (Widget w) => Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: w,
-                  ),
-                )
-                .toList(),
-          );
+          .toList();
+    }
+
     return FadeIn(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,8 +105,18 @@ class SkillsSection extends StatelessWidget {
             title: 'What I work with',
             subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
           ),
-          const SizedBox(height: 24),
-          columns,
+          const SizedBox(height: 28),
+          if (wide)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(child: Column(children: spaced(left))),
+                const SizedBox(width: 18),
+                Expanded(child: Column(children: spaced(right))),
+              ],
+            )
+          else
+            Column(children: spaced(left)),
         ],
       ),
     );

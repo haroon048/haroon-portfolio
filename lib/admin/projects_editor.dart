@@ -26,6 +26,12 @@ class ProjectsEditor extends StatelessWidget {
             initial: existing?.title ?? '',
           ),
           FormFieldDef(
+            key: 'category',
+            label: 'Category',
+            initial: existing?.category ?? '',
+            hint: 'E-Commerce',
+          ),
+          FormFieldDef(
             key: 'description',
             label: 'Description',
             initial: existing?.description ?? '',
@@ -41,7 +47,7 @@ class ProjectsEditor extends StatelessWidget {
             key: 'image',
             label: 'Image asset path (optional)',
             initial: existing?.image ?? '',
-            hint: 'assets/images/quickqo_home.png',
+            hint: 'assets/images/shopnest_home.jpg',
           ),
           FormFieldDef(
             key: 'imageLabel',
@@ -53,7 +59,7 @@ class ProjectsEditor extends StatelessWidget {
             key: 'liveUrl',
             label: 'Live URL (optional)',
             initial: existing?.liveUrl ?? '',
-            hint: 'https://quickqo.vercel.app',
+            hint: 'https://example.com',
           ),
         ],
       ),
@@ -80,6 +86,7 @@ class ProjectsEditor extends StatelessWidget {
                 ))
             .copyWith(
               title: values['title'],
+              category: values['category'],
               description: values['description'],
               tech: tech,
               image: values['image'],

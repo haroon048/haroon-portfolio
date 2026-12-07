@@ -26,10 +26,11 @@ flutter:
   assets:
     - assets/data/portfolio.json
     - assets/images/profile.png
-    - assets/images/quickqo_home.png
-    - assets/images/quickqo_tools.png
-    - assets/images/tomatodoc_splash.webp
-    - assets/images/tomatodoc_scan.webp
-    - assets/images/tomatodoc_login.webp
-    - assets/images/luxora_logo.png
-    - assets/images/fieldproof_logo.png
+    - assets/images/tomatodoc_home.jpg
+    - assets/images/tomatodoc_scan.jpg
+    - assets/images/shopnest_home.jpg
+    - assets/images/shopnest_admin.jpg
+    - assets/images/luxora_home.jpg
+    - assets/images/luxora_categories.jpg
+    - assets/images/fieldproof_home.jpg
+    - assets/images/expense_home.png

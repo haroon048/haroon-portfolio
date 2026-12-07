@@ -70,7 +70,10 @@ class PortfolioService extends ChangeNotifier {
         try {
           final Map<String, dynamic> normalized =
               jsonDecode(jsonEncode(remote)) as Map<String, dynamic>;
-          _data = PortfolioData.fromJson(normalized);
+          final PortfolioData remoteData = PortfolioData.fromJson(normalized);
+          _data = _bundled == null
+              ? remoteData
+              : remoteData.migratedWith(_bundled!);
           _live = true;
         } catch (_) {
           _live = false;

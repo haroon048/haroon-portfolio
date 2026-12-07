@@ -23,10 +23,7 @@ save to **Firebase Firestore** and the portfolio shows them **live to
 - `lib/firebase_options.dart` — real Firebase Web config for project
   `haroon-portfolio-99698` (web only).
 - `firestore.rules` + `firebase.json` — public read, admin-only write rules.
-  **These rules must be published in the Firebase Console** (Firestore
-  Database → Rules → paste → Publish). Until they are published, the
-  console's deny-all production rules block live reads/writes and the
-  portfolio shows the bundled data.
+  These rules were published in the Firebase Console on 7 Dec 2026.
 - `assets/images/` — real screenshots and logos (see below).
 
 ## Run it — one step at a time
@@ -111,18 +108,18 @@ hosted.
 
 ## Screenshots — what is real and what is missing
 
-Only real files already on disk were used. Nothing was generated as a fake
-screenshot.
+Only real screenshots were used. Nothing was generated as a fake
+screenshot. The featured projects are exactly TOMATODOC, ShopNest, LUXORA,
+FieldProof and Expense Tracker.
 
 | Project | Image used | Source |
 |---|---|---|
-| TOMATODOC | `tomatodoc_splash.webp`, `tomatodoc_scan.webp`, `tomatodoc_login.webp` | Real app design previews from `tomato-fyp/design-preview/` and `tomato-fyp/onboarding/` |
-| Quickqo | `quickqo_home.png`, `quickqo_tools.png` | Real screenshots from `quickqo-linkedin/` (live site) |
-| LUXORA | `luxora_logo.png` | Real app logo only — **no UI screenshot exists on disk**, so the card shows the logo on a gradient cover and says so |
-| FieldProof | `fieldproof_logo.png` | Real app logo only — **no UI screenshot exists on disk**, logo on gradient cover |
-| GIF Studio | none | **No app screenshot exists on disk** (only decorative frame PNGs) — clean gradient cover with the project initial |
-| Zomeo | none | **No Zomeo screenshot exists on disk**. The `ayome_screenshots/` files are tiny 166×296 reference images of the Ayome app, not Zomeo, so they were NOT used as Zomeo screenshots — clean gradient cover instead |
-| Profile photo | `profile.png` | Haroon's real LinkedIn DP (`quickqo-linkedin/linkedin-dp.png`, verified PNG 1254×1254) |
+| TOMATODOC | `tomatodoc_home.jpg`, `tomatodoc_scan.jpg` | Real app screenshots recovered from the old portfolio repo history (commit `3607d55`) |
+| ShopNest | `shopnest_home.jpg`, `shopnest_admin.jpg` | Real app screenshots recovered from the old portfolio repo history (commit `3607d55`) |
+| LUXORA | `luxora_home.jpg`, `luxora_categories.jpg` | Real app screenshots recovered from the old portfolio repo history (commit `3607d55`) |
+| FieldProof | `fieldproof_home.jpg` | Real app screenshot recovered from the old portfolio repo history (commit `3607d55`) |
+| Expense Tracker | `expense_home.png` | Real app screenshot recovered from the old portfolio repo history (commit `3607d55`) |
+| Profile photo | `profile.png` | Haroon's real LinkedIn DP |
 
 If you add a real screenshot later, put the file in `assets/images/`,
 add it to the `assets:` list in `pubspec.yaml`, and set the `image` field
@@ -134,11 +131,12 @@ Firebase is included: project `haroon-portfolio-99698`, Firestore
 (asia-south1), Authentication Email/Password, Web app registered. The web
 config in `lib/firebase_options.dart` is the real config from the console.
 
-One manual step remains in the Firebase Console: publish the rules in
-`firestore.rules` (Firestore Database → Rules → paste the file → Publish).
-The database was created in Production mode with deny-all rules, so live
-reads/writes stay blocked until the rules are published. After publishing,
-the first admin login seeds the live document and every later edit is live.
+The rules in `firestore.rules` were published in the Firebase Console on
+7 Dec 2026. The first admin login seeds the live document if needed, and
+every later edit is live. Bundled data is version 2: if the live document
+still holds the older project list, the portfolio displays the new five
+projects immediately and the next admin login saves that migration live,
+keeping profile and skills edits.
 
 ## Tech
 

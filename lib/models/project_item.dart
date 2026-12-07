@@ -1,6 +1,7 @@
 class ProjectItem {
   ProjectItem({
     required this.title,
+    this.category = '',
     required this.description,
     required this.tech,
     required this.featured,
@@ -13,6 +14,7 @@ class ProjectItem {
   factory ProjectItem.fromJson(Map<String, dynamic> json) {
     return ProjectItem(
       title: json['title'] as String? ?? '',
+      category: json['category'] as String? ?? '',
       description: json['description'] as String? ?? '',
       tech: (json['tech'] as List<dynamic>? ?? <dynamic>[])
           .map((dynamic e) => e.toString())
@@ -26,6 +28,7 @@ class ProjectItem {
   }
 
   final String title;
+  final String category;
   final String description;
   final List<String> tech;
   final bool featured;
@@ -36,6 +39,7 @@ class ProjectItem {
 
   ProjectItem copyWith({
     String? title,
+    String? category,
     String? description,
     List<String>? tech,
     bool? featured,
@@ -46,6 +50,7 @@ class ProjectItem {
   }) {
     return ProjectItem(
       title: title ?? this.title,
+      category: category ?? this.category,
       description: description ?? this.description,
       tech: tech ?? this.tech,
       featured: featured ?? this.featured,
@@ -59,6 +64,7 @@ class ProjectItem {
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'title': title,
+      'category': category,
       'description': description,
       'tech': tech,
       'featured': featured,

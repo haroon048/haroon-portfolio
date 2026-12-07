@@ -36,6 +36,8 @@ class AdminStore extends ChangeNotifier {
   bool _remoteKnown = false;
   bool _remoteExists = false;
   bool _seeding = false;
+  bool _needsMigration = false;
+  bool _migrating = false;
   String? _message;
 
   PortfolioData? get data => _data;
@@ -104,7 +106,14 @@ class AdminStore extends ChangeNotifier {
           try {
             final Map<String, dynamic> normalized =
                 jsonDecode(jsonEncode(remote)) as Map<String, dynamic>;
-            _data = PortfolioData.fromJson(normalized);
+            final PortfolioData remoteData = PortfolioData.fromJson(normalized);
+            _needsMigration =
+                _bundled != null &&
+                remoteData.dataVersion < _bundled!.dataVersion;
+            _data = _bundled == null
+                ? remoteData
+                : remoteData.migratedWith(_bundled!);
+            _migrateIfNeeded();
           } catch (_) {
             _message = 'Live data parha nahi ja saka.';
           }
@@ -124,6 +133,27 @@ class AdminStore extends ChangeNotifier {
   void _onAuthChanged() {
     if (_auth.authenticated) {
       _seedIfNeeded();
+      _migrateIfNeeded();
+    }
+  }
+
+  Future<void> _migrateIfNeeded() async {
+    if (!_auth.authenticated ||
+        !_needsMigration ||
+        _migrating ||
+        _data == null) {
+      return;
+    }
+    _migrating = true;
+    try {
+      await _writeRemote(_data!.toJson());
+      _needsMigration = false;
+      _message = 'Projects live update ho gaye hain.';
+    } catch (_) {
+      _message = 'Projects live update nahi hue. Firestore rules check karen.';
+    } finally {
+      _migrating = false;
+      notifyListeners();
     }
   }
 

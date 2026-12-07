@@ -7,7 +7,6 @@ import 'section_title.dart';
 
 class ExperienceSection extends StatelessWidget {
   const ExperienceSection({required this.experience, super.key});
-
   final List<ExperienceItem> experience;
 
   @override
@@ -16,66 +15,108 @@ class ExperienceSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionTitle(kicker: 'Experience', title: 'Journey so far'),
-          const SizedBox(height: 24),
-          ...experience.map(
-            (ExperienceItem item) => Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          const SectionTitle(
+            kicker: 'Experience',
+            title: 'Journey so far',
+            subtitle: 'From BSCS at KFUEIT to shipping complete Flutter products with real backends.',
+          ),
+          const SizedBox(height: 28),
+          for (int i = 0; i < experience.length; i++)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Column(
                     children: <Widget>[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              item.role,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
+                      Container(
+                        width: 16,
+                        height: 16,
+                        margin: const EdgeInsets.only(top: 24),
+                        decoration: BoxDecoration(
+                          gradient: AppTheme.accentGradient,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: AppTheme.background,
+                            width: 3,
                           ),
-                          const SizedBox(width: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
+                          boxShadow: const <BoxShadow>[
+                            BoxShadow(color: Color(0x552DD4BF), blurRadius: 14),
+                          ],
+                        ),
+                      ),
+                      if (i < experience.length - 1)
+                        Expanded(
+                          child: Container(width: 2, color: AppTheme.border),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(width: 20),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: Container(
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          gradient: AppTheme.panelGradient,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: AppTheme.border),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 8,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: <Widget>[
+                                Text(
+                                  experience[i].role,
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 11,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFF0B2B33),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: const Color(0xFF155E63),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    experience[i].period,
+                                    style: const TextStyle(
+                                      color: AppTheme.tealLight,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
-                            decoration: BoxDecoration(
-                              color: AppTheme.surfaceLight,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              item.period,
+                            const SizedBox(height: 6),
+                            Text(
+                              experience[i].place,
                               style: const TextStyle(
-                                color: AppTheme.tealLight,
-                                fontSize: 12,
+                                color: AppTheme.cyan,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.place,
-                        style: const TextStyle(
-                          color: AppTheme.tealLight,
-                          fontWeight: FontWeight.w600,
+                            const SizedBox(height: 11),
+                            Text(
+                              experience[i].description,
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      Text(
-                        item.description,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
-          ),
         ],
       ),
     );
