@@ -1,9 +1,5 @@
 class SkillItem {
-  SkillItem({
-    required this.name,
-    required this.category,
-    required this.level,
-  });
+  SkillItem({required this.name, required this.category, required this.level});
 
   factory SkillItem.fromJson(Map<String, dynamic> json) {
     return SkillItem(

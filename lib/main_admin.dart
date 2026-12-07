@@ -1,5 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import 'firebase_options.dart';
 
 import 'admin/admin_auth_screen.dart';
 import 'admin/admin_panel_screen.dart';
@@ -7,7 +10,13 @@ import 'services/admin_auth_service.dart';
 import 'services/admin_store.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (_) {}
   runApp(const HaroonAdminApp());
 }
 
@@ -24,8 +33,11 @@ class HaroonAdminApp extends StatelessWidget {
         ChangeNotifierProxyProvider<AdminAuthService, AdminStore>(
           create: (BuildContext context) =>
               AdminStore(context.read<AdminAuthService>()),
-          update: (BuildContext context, AdminAuthService auth, AdminStore? previous) =>
-              previous ?? AdminStore(auth),
+          update: (
+            BuildContext context,
+            AdminAuthService auth,
+            AdminStore? previous,
+          ) => previous ?? AdminStore(auth),
         ),
       ],
       child: MaterialApp(

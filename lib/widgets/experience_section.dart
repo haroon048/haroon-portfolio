@@ -16,10 +16,7 @@ class ExperienceSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SectionTitle(
-            kicker: 'Experience',
-            title: 'Journey so far',
-          ),
+          const SectionTitle(kicker: 'Experience', title: 'Journey so far'),
           const SizedBox(height: 24),
           ...experience.map(
             (ExperienceItem item) => Padding(

@@ -3,8 +3,9 @@
 Muhammad Haroon — Flutter Developer portfolio. Dark premium slate-and-teal
 theme, animated hero, live counters, skills, projects, experience and contact.
 The admin panel is a **separate app** (separate entry point
-`lib/main_admin.dart`) — it is NOT a button inside the portfolio — and it is
-**password-gated**: no password, no login, no edits.
+`lib/main_admin.dart`) — it is NOT a button inside the portfolio. Admin edits
+save to **Firebase Firestore** and the portfolio shows them **live to
+ everyone, without a rebuild**.
 
 ## What is inside
 
@@ -12,12 +13,20 @@ The admin panel is a **separate app** (separate entry point
 - `lib/main_admin.dart` — admin app entry point (separate build, separate run).
 - `lib/models/` — one file per data class: profile, project, skill,
   experience, stat, portfolio, form field.
-- `lib/services/` — `PortfolioService` (loads data), `AdminAuthService`
-  (password + 7-day session), `AdminStore` (all edits, guarded by login).
+- `lib/services/` — `PortfolioService` (streams live Firestore data, bundled
+  fallback), `AdminAuthService` (Firebase Auth), `AdminStore` (all edits,
+  guarded by login, written to Firestore).
 - `lib/widgets/` + `lib/screens/` — portfolio UI (Provider, MVC).
 - `lib/admin/` — admin UI: login/setup, panel tabs, editors, export.
-- `assets/data/portfolio.json` — all portfolio content. Edit it directly, or
-  edit it from the admin panel and export it.
+- `assets/data/portfolio.json` — bundled seed/fallback content. The live
+  source of truth is the Firestore document `portfolio/main`.
+- `lib/firebase_options.dart` — real Firebase Web config for project
+  `haroon-portfolio-99698` (web only).
+- `firestore.rules` + `firebase.json` — public read, admin-only write rules.
+  **These rules must be published in the Firebase Console** (Firestore
+  Database → Rules → paste → Publish). Until they are published, the
+  console's deny-all production rules block live reads/writes and the
+  portfolio shows the bundled data.
 - `assets/images/` — real screenshots and logos (see below).
 
 ## Run it — one step at a time
@@ -50,30 +59,35 @@ flutter run -d chrome --target lib/main_admin.dart
 
 The admin opens on its own page. It is a different app from the portfolio.
 
-## Admin password — first run
+## Admin login — first run
 
-1. First time the admin opens, it asks you to **set your own password**
-   (minimum 8 characters). There is **no default password**.
-2. Type it twice and save it. Write it down somewhere safe — there is
-   **no reset link**.
-3. Next time, the admin asks for that password. A wrong password is rejected.
-4. Login stays for **7 days**. Change the password from the **Security** tab.
-   **Log out** is in the top-right of the admin panel.
-5. **Nobody can edit anything without the password.** Every save in the
-   admin checks the login first — not just the button, the save itself.
+1. Run the admin app (Step 3 above).
+2. First time only: tap **Pehli dafa hai? Admin account banayen**, set your
+   own password (minimum 8 characters) and confirm it. The account is
+   created only for `haroonshahid0077@gmail.com` — there is **no default
+   password**. Write the password down somewhere safe.
+3. Next time, just **Login** with that password. A wrong password is
+   rejected by Firebase Auth.
+4. On the first successful login, if the live document does not exist yet,
+   the admin seeds `portfolio/main` in Firestore from the bundled
+   `assets/data/portfolio.json`.
+5. **Nobody can edit without this login.** Every save checks the login in
+   the app, and the published Firestore rules check it again on the server:
+   public read, write only for `haroonshahid0077@gmail.com`.
+6. Change the password from the **Security** tab. **Log out** is in the
+   top-right of the admin panel.
 
-## How an edit reaches the portfolio
+## How a live edit reaches the portfolio
 
-- Edits in the admin are saved in the browser straight away.
-- If the portfolio and the admin are served from the **same website**
-  (for example the admin build copied under the portfolio site), the
-  portfolio shows the edits after a refresh.
-- For a **permanent** save that works everywhere: in the admin, open the
-  **Export** tab → **Export portfolio.json** → replace
-  `assets/data/portfolio.json` in this project with the downloaded file →
-  rebuild / re-run the portfolio. That is the source of truth.
-- **Reset to original** in the Export tab removes admin edits and restores
-  the original `portfolio.json` content.
+- Edit anything in the admin (Profile, Projects, Skills, Experience, Stats)
+  and save. The change is written to Firestore `portfolio/main`.
+- The portfolio listens to that document live, so every visitor sees the
+  change straight away — **no rebuild, no re-deploy, no export needed**.
+- If Firestore is unreachable or the live document does not exist yet, the
+  portfolio shows the bundled `assets/data/portfolio.json` instead of a
+  blank page.
+- **Export** in the admin is now only a backup download.
+- **Reset to original** writes the bundled data back to Firestore live.
 
 ## Build for the web
 
@@ -91,8 +105,9 @@ Admin build (separate output):
 flutter build web --release --target lib/main_admin.dart --output build/web-admin
 ```
 
-Output: `build/web-admin/` — host it separately, or copy it into the
-portfolio site (same domain) so edits show in the portfolio after refresh.
+Output: `build/web-admin/` — host it separately. It talks to the same
+Firestore document, so edits show live in the portfolio wherever it is
+hosted.
 
 ## Screenshots — what is real and what is missing
 
@@ -113,23 +128,17 @@ If you add a real screenshot later, put the file in `assets/images/`,
 add it to the `assets:` list in `pubspec.yaml`, and set the `image` field
 for that project in the admin (or in `assets/data/portfolio.json`).
 
-## Firebase upgrade path (not included in this zip)
+## Firebase live update
 
-This zip has **no Firebase** on purpose — no `firebase_options.dart` and no
-fake keys were invented. Data lives in `assets/data/portfolio.json` and
-admin edits live in the browser (shared_preferences / local storage).
+Firebase is included: project `haroon-portfolio-99698`, Firestore
+(asia-south1), Authentication Email/Password, Web app registered. The web
+config in `lib/firebase_options.dart` is the real config from the console.
 
-To go Firebase later:
-
-1. Create a Firebase project and add a **Web app** in the Firebase Console.
-2. Run `flutterfire configure` on your laptop (it writes the real
-   `firebase_options.dart` from your project — never paste keys by hand).
-3. Replace `PortfolioService` loading with a Firestore document read
-   (one document, e.g. `portfolio/main`, holding the same JSON shape).
-4. In `AdminStore`, replace the local-storage save with a Firestore write,
-   and add Firebase Auth (email/password) in `AdminAuthService` instead of
-   the local password hash. Keep the same rule: **no write without login**.
-5. Publish Firestore rules that allow public read and admin-only write.
+One manual step remains in the Firebase Console: publish the rules in
+`firestore.rules` (Firestore Database → Rules → paste the file → Publish).
+The database was created in Production mode with deny-all rules, so live
+reads/writes stay blocked until the rules are published. After publishing,
+the first admin login seeds the live document and every later edit is live.
 
 ## Tech
 

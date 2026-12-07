@@ -9,16 +9,27 @@ import 'entity_form_dialog.dart';
 class ExperienceEditor extends StatelessWidget {
   const ExperienceEditor({super.key});
 
-  Future<void> _edit(BuildContext context, AdminStore store,
-      [ExperienceItem? existing, int? index]) async {
-    final Map<String, String>? values =
-        await showDialog<Map<String, String>>(
+  Future<void> _edit(
+    BuildContext context,
+    AdminStore store, [
+    ExperienceItem? existing,
+    int? index,
+  ]) async {
+    final Map<String, String>? values = await showDialog<Map<String, String>>(
       context: context,
       builder: (BuildContext context) => EntityFormDialog(
         title: existing == null ? 'Add experience' : 'Edit experience',
         fields: <FormFieldDef>[
-          FormFieldDef(key: 'role', label: 'Role', initial: existing?.role ?? ''),
-          FormFieldDef(key: 'place', label: 'Place', initial: existing?.place ?? ''),
+          FormFieldDef(
+            key: 'role',
+            label: 'Role',
+            initial: existing?.role ?? '',
+          ),
+          FormFieldDef(
+            key: 'place',
+            label: 'Place',
+            initial: existing?.place ?? '',
+          ),
           FormFieldDef(
             key: 'period',
             label: 'Period',
@@ -37,14 +48,20 @@ class ExperienceEditor extends StatelessWidget {
     if (values == null) {
       return;
     }
-    final ExperienceItem item = (existing ??
-            ExperienceItem(role: '', place: '', period: '', description: ''))
-        .copyWith(
-      role: values['role'],
-      place: values['place'],
-      period: values['period'],
-      description: values['description'],
-    );
+    final ExperienceItem item =
+        (existing ??
+                ExperienceItem(
+                  role: '',
+                  place: '',
+                  period: '',
+                  description: '',
+                ))
+            .copyWith(
+              role: values['role'],
+              place: values['place'],
+              period: values['period'],
+              description: values['description'],
+            );
     if (index == null) {
       await store.addExperience(item);
     } else {

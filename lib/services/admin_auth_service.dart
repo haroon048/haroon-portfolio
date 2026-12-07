@@ -1,63 +1,100 @@
-import 'dart:convert';
-import 'dart:math';
+import 'dart:async';
 
-import 'package:crypto/crypto.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+typedef AdminAuthAction = Future<void> Function(String email, String password);
+typedef AdminChangePasswordAction = Future<void> Function(
+  String current,
+  String next,
+);
 
 class AdminAuthService extends ChangeNotifier {
-  AdminAuthService() {
-    _init();
+  AdminAuthService({
+    Stream<String?>? authState,
+    this._signInAction,
+    this._createAction,
+    this._changePasswordAction,
+    this._signOutAction,
+  }) {
+    _init(authState);
   }
 
-  static const String passwordHashKey = 'haroon_admin_password_hash_v1';
-  static const String sessionKey = 'haroon_admin_session_v1';
-  static const Duration sessionDuration = Duration(days: 7);
+  static const String adminEmail = 'haroonshahid0077@gmail.com';
 
-  bool _hasPassword = false;
+  final AdminAuthAction? _signInAction;
+  final AdminAuthAction? _createAction;
+  final AdminChangePasswordAction? _changePasswordAction;
+  final Future<void> Function()? _signOutAction;
+  StreamSubscription<String?>? _subscription;
   bool _authenticated = false;
   bool _ready = false;
   String? _error;
 
-  bool get hasPassword => _hasPassword;
   bool get authenticated => _authenticated;
   bool get ready => _ready;
   String? get error => _error;
+  String get email => adminEmail;
 
-  String _hashPassword(String password) {
-    final List<int> bytes = utf8.encode('haroon-portfolio-admin::$password');
-    return sha256.convert(bytes).toString();
-  }
-
-  String _newSessionToken() {
-    final Random random = Random.secure();
-    final List<int> bytes = List<int>.generate(32, (_) => random.nextInt(256));
-    return base64Url.encode(bytes);
-  }
-
-  Future<void> _init() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    _hasPassword = prefs.getString(passwordHashKey) != null;
-    final String? session = prefs.getString(sessionKey);
-    if (session != null) {
+  void _init(Stream<String?>? authState) {
+    Stream<String?>? stream = authState;
+    if (stream == null) {
       try {
-        final Map<String, dynamic> saved =
-            jsonDecode(session) as Map<String, dynamic>;
-        final int expiry = saved['expiry'] as int? ?? 0;
-        if (DateTime.now().millisecondsSinceEpoch < expiry) {
-          _authenticated = true;
-        } else {
-          await prefs.remove(sessionKey);
-        }
+        stream = FirebaseAuth.instance.authStateChanges().map(
+          (User? user) => user?.email,
+        );
       } catch (_) {
-        await prefs.remove(sessionKey);
+        _ready = true;
+        _error =
+            'Firebase start nahi hua. Page refresh karke dobara koshish karen.';
+        notifyListeners();
+        return;
       }
     }
-    _ready = true;
-    notifyListeners();
+    _subscription = stream.listen(
+      (String? signedInEmail) {
+        _authenticated =
+            signedInEmail?.toLowerCase() == adminEmail.toLowerCase();
+        if (signedInEmail != null && !_authenticated) {
+          _error = 'Ye admin sirf $adminEmail ke liye hai.';
+        }
+        _ready = true;
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _authenticated = false;
+        _ready = true;
+        _error = 'Login check nahi ho saka. Dobara koshish karen.';
+        notifyListeners();
+      },
+    );
   }
 
-  Future<bool> setupPassword(String password, String confirm) async {
+  String _friendlyError(Object error) {
+    if (error is FirebaseAuthException) {
+      switch (error.code) {
+        case 'email-already-in-use':
+          return 'Account pehle se bana hai. Login karen.';
+        case 'invalid-credential':
+        case 'wrong-password':
+        case 'user-not-found':
+          return 'Ghalat password. Dobara koshish karen.';
+        case 'weak-password':
+          return 'Password kam az kam 8 characters ka hona chahiye.';
+        case 'operation-not-allowed':
+          return 'Firebase me Email/Password login on nahi hai.';
+        case 'network-request-failed':
+          return 'Internet connection check karke dobara koshish karen.';
+        case 'too-many-requests':
+          return 'Bohat zyada koshishen ho gayi hain. Kuch dair baad try karen.';
+        default:
+          return error.message ?? 'Login nahi ho saka. Dobara koshish karen.';
+      }
+    }
+    return 'Login nahi ho saka. Dobara koshish karen.';
+  }
+
+  Future<bool> createAccount(String password, String confirm) async {
     _error = null;
     if (password.length < 8) {
       _error = 'Password kam az kam 8 characters ka hona chahiye.';
@@ -69,43 +106,45 @@ class AdminAuthService extends ChangeNotifier {
       notifyListeners();
       return false;
     }
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString(passwordHashKey, _hashPassword(password));
-    await _saveSession(prefs);
-    _hasPassword = true;
-    _authenticated = true;
-    notifyListeners();
-    return true;
+    try {
+      if (_createAction != null) {
+        await _createAction(adminEmail, password);
+      } else {
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: adminEmail,
+          password: password,
+        );
+      }
+      return true;
+    } catch (error) {
+      _error = _friendlyError(error);
+      notifyListeners();
+      return false;
+    }
   }
 
   Future<bool> login(String password) async {
     _error = null;
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? stored = prefs.getString(passwordHashKey);
-    if (stored == null) {
-      _error = 'Pehle password set karen.';
+    if (password.isEmpty) {
+      _error = 'Password likhen.';
       notifyListeners();
       return false;
     }
-    if (_hashPassword(password) != stored) {
-      _error = 'Ghalat password. Dobara koshish karen.';
+    try {
+      if (_signInAction != null) {
+        await _signInAction(adminEmail, password);
+      } else {
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: adminEmail,
+          password: password,
+        );
+      }
+      return true;
+    } catch (error) {
+      _error = _friendlyError(error);
       notifyListeners();
       return false;
     }
-    await _saveSession(prefs);
-    _authenticated = true;
-    notifyListeners();
-    return true;
-  }
-
-  Future<void> _saveSession(SharedPreferences prefs) async {
-    final Map<String, dynamic> session = <String, dynamic>{
-      'token': _newSessionToken(),
-      'expiry': DateTime.now()
-          .add(sessionDuration)
-          .millisecondsSinceEpoch,
-    };
-    await prefs.setString(sessionKey, jsonEncode(session));
   }
 
   Future<bool> changePassword(
@@ -114,10 +153,8 @@ class AdminAuthService extends ChangeNotifier {
     String confirm,
   ) async {
     _error = null;
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? stored = prefs.getString(passwordHashKey);
-    if (stored == null || _hashPassword(current) != stored) {
-      _error = 'Maujooda password ghalat hai.';
+    if (!_authenticated) {
+      _error = 'Pehle admin login karen.';
       notifyListeners();
       return false;
     }
@@ -131,16 +168,48 @@ class AdminAuthService extends ChangeNotifier {
       notifyListeners();
       return false;
     }
-    await prefs.setString(passwordHashKey, _hashPassword(next));
-    notifyListeners();
-    return true;
+    try {
+      if (_changePasswordAction != null) {
+        await _changePasswordAction(current, next);
+      } else {
+        final User? user = FirebaseAuth.instance.currentUser;
+        if (user == null) {
+          _error = 'Pehle admin login karen.';
+          notifyListeners();
+          return false;
+        }
+        final AuthCredential credential = EmailAuthProvider.credential(
+          email: adminEmail,
+          password: current,
+        );
+        await user.reauthenticateWithCredential(credential);
+        await user.updatePassword(next);
+      }
+      notifyListeners();
+      return true;
+    } catch (error) {
+      _error = _friendlyError(error);
+      notifyListeners();
+      return false;
+    }
   }
 
   Future<void> logout() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.remove(sessionKey);
+    try {
+      if (_signOutAction != null) {
+        await _signOutAction();
+      } else {
+        await FirebaseAuth.instance.signOut();
+      }
+    } catch (_) {}
     _authenticated = false;
     _error = null;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
   }
 }

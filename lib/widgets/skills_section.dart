@@ -11,8 +11,9 @@ class SkillsSection extends StatelessWidget {
   final List<SkillItem> skills;
 
   Widget _categoryCard(BuildContext context, String category) {
-    final List<SkillItem> items =
-        skills.where((SkillItem s) => s.category == category).toList();
+    final List<SkillItem> items = skills
+        .where((SkillItem s) => s.category == category)
+        .toList();
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -35,8 +36,10 @@ class SkillsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<String> categories =
-        skills.map((SkillItem s) => s.category).toSet().toList();
+    final List<String> categories = skills
+        .map((SkillItem s) => s.category)
+        .toSet()
+        .toList();
     final double width = MediaQuery.of(context).size.width;
     final bool wide = width > 900;
     final List<Widget> left = <Widget>[];
@@ -97,8 +100,7 @@ class SkillsSection extends StatelessWidget {
           const SectionTitle(
             kicker: 'Skills',
             title: 'What I work with',
-            subtitle:
-                'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
+            subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
           ),
           const SizedBox(height: 24),
           columns,

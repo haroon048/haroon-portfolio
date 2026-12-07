@@ -27,19 +27,13 @@ class PortfolioData {
         json['profile'] as Map<String, dynamic>? ?? <String, dynamic>{},
       ),
       stats: (json['stats'] as List<dynamic>? ?? <dynamic>[])
-          .map(
-            (dynamic e) => StatItem.fromJson(e as Map<String, dynamic>),
-          )
+          .map((dynamic e) => StatItem.fromJson(e as Map<String, dynamic>))
           .toList(),
       skills: (json['skills'] as List<dynamic>? ?? <dynamic>[])
-          .map(
-            (dynamic e) => SkillItem.fromJson(e as Map<String, dynamic>),
-          )
+          .map((dynamic e) => SkillItem.fromJson(e as Map<String, dynamic>))
           .toList(),
       projects: (json['projects'] as List<dynamic>? ?? <dynamic>[])
-          .map(
-            (dynamic e) => ProjectItem.fromJson(e as Map<String, dynamic>),
-          )
+          .map((dynamic e) => ProjectItem.fromJson(e as Map<String, dynamic>))
           .toList(),
       experience: (json['experience'] as List<dynamic>? ?? <dynamic>[])
           .map(

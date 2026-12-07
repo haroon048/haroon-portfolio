@@ -35,11 +35,15 @@ class HeroSection extends StatelessWidget {
           fit: BoxFit.cover,
           errorBuilder:
               (BuildContext context, Object error, StackTrace? stack) {
-            return Container(
-              color: AppTheme.surface,
-              child: const Icon(Icons.person, size: 64, color: Colors.white54),
-            );
-          },
+                return Container(
+                  color: AppTheme.surface,
+                  child: const Icon(
+                    Icons.person,
+                    size: 64,
+                    color: Colors.white54,
+                  ),
+                );
+              },
         ),
       ),
     );
@@ -78,10 +82,7 @@ class HeroSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text(
-          profile.name,
-          style: Theme.of(context).textTheme.displayLarge,
-        ),
+        Text(profile.name, style: Theme.of(context).textTheme.displayLarge),
         const SizedBox(height: 8),
         Text(
           profile.role,
@@ -94,10 +95,8 @@ class HeroSection extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           profile.tagline,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            fontSize: 18,
-            color: AppTheme.textPrimary,
-          ),
+          style: Theme.of(context).textTheme.bodyLarge
+              ?.copyWith(fontSize: 18, color: AppTheme.textPrimary),
         ),
         const SizedBox(height: 12),
         Text(profile.about, style: Theme.of(context).textTheme.bodyLarge),

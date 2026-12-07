@@ -1,56 +1,94 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/portfolio_data.dart';
 
 class PortfolioService extends ChangeNotifier {
-  PortfolioService() {
-    _load();
+  PortfolioService({
+    Stream<Map<String, dynamic>?>? remoteStream,
+    Future<String> Function()? loadBundled,
+  }) : _loadBundled = loadBundled ?? _defaultLoadBundled {
+    _load(remoteStream);
   }
 
-  static const String overrideKey = 'haroon_portfolio_override_v1';
-
+  final Future<String> Function() _loadBundled;
+  StreamSubscription<Map<String, dynamic>?>? _subscription;
   PortfolioData? _data;
+  PortfolioData? _bundled;
   bool _loading = true;
+  bool _live = false;
 
   PortfolioData? get data => _data;
   bool get loading => _loading;
+  bool get live => _live;
 
-  Future<void> _load() async {
-    final String source = await rootBundle.loadString(
-      'assets/data/portfolio.json',
-    );
-    PortfolioData loaded = PortfolioData.fromJsonString(source);
+  static Future<String> _defaultLoadBundled() {
+    return rootBundle.loadString('assets/data/portfolio.json');
+  }
+
+  static Stream<Map<String, dynamic>?>? _defaultRemoteStream() {
     try {
-      final SharedPreferences prefs = await SharedPreferences.getInstance();
-      final String? override = prefs.getString(overrideKey);
-      if (override != null && override.isNotEmpty) {
-        loaded = PortfolioData.fromJsonString(override);
-      }
+      return FirebaseFirestore.instance
+          .collection('portfolio')
+          .doc('main')
+          .snapshots()
+          .map((DocumentSnapshot<Map<String, dynamic>> snapshot) {
+            return snapshot.data();
+          });
     } catch (_) {
-      _data = loaded;
-      _loading = false;
-      notifyListeners();
-      return;
+      return null;
     }
-    _data = loaded;
+  }
+
+  Future<void> _load(Stream<Map<String, dynamic>?>? remoteStream) async {
+    try {
+      final String source = await _loadBundled();
+      _bundled = PortfolioData.fromJsonString(source);
+      _data = _bundled;
+    } catch (_) {
+      _data = null;
+    }
     _loading = false;
     notifyListeners();
-  }
-
-  Future<void> refreshFromOverride() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? override = prefs.getString(overrideKey);
-    if (override != null && override.isNotEmpty) {
-      _data = PortfolioData.fromJsonString(override);
-      notifyListeners();
+    final Stream<Map<String, dynamic>?>? stream =
+        remoteStream ?? _defaultRemoteStream();
+    if (stream == null) {
+      return;
     }
+    _subscription = stream.listen(
+      (Map<String, dynamic>? remote) {
+        if (remote == null || remote.isEmpty) {
+          _live = false;
+          _data = _bundled;
+          notifyListeners();
+          return;
+        }
+        try {
+          final Map<String, dynamic> normalized =
+              jsonDecode(jsonEncode(remote)) as Map<String, dynamic>;
+          _data = PortfolioData.fromJson(normalized);
+          _live = true;
+        } catch (_) {
+          _live = false;
+          _data = _bundled;
+        }
+        notifyListeners();
+      },
+      onError: (Object error) {
+        _live = false;
+        _data = _bundled;
+        notifyListeners();
+      },
+    );
   }
 
-  static String encodeOverride(PortfolioData data) {
-    return jsonEncode(data.toJson());
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
   }
 }

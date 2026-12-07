@@ -17,8 +17,7 @@ class ProjectsSection extends StatelessWidget {
         final double maxWidth = constraints.maxWidth;
         final int columns = maxWidth > 1000 ? 3 : (maxWidth > 640 ? 2 : 1);
         const double spacing = 16;
-        final double cardWidth =
-            (maxWidth - spacing * (columns - 1)) / columns;
+        final double cardWidth = (maxWidth - spacing * (columns - 1)) / columns;
         return FadeIn(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,8 +25,7 @@ class ProjectsSection extends StatelessWidget {
               const SectionTitle(
                 kicker: 'Projects',
                 title: 'Shipped work',
-                subtitle:
-                    'Real apps and products — tap a live link where one is available.',
+                subtitle: 'Real apps and products — tap a live link where one is available.',
               ),
               const SizedBox(height: 24),
               Wrap(

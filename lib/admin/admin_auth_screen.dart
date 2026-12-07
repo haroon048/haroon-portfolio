@@ -15,6 +15,7 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirm = TextEditingController();
   bool _busy = false;
+  bool _setup = false;
 
   @override
   void dispose() {
@@ -25,10 +26,10 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
 
   Future<void> _submit(AdminAuthService auth) async {
     setState(() => _busy = true);
-    if (auth.hasPassword) {
-      await auth.login(_password.text);
+    if (_setup) {
+      await auth.createAccount(_password.text, _confirm.text);
     } else {
-      await auth.setupPassword(_password.text, _confirm.text);
+      await auth.login(_password.text);
     }
     if (mounted) {
       setState(() => _busy = false);
@@ -38,7 +39,6 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
   @override
   Widget build(BuildContext context) {
     final AdminAuthService auth = context.watch<AdminAuthService>();
-    final bool setup = !auth.hasPassword;
     return Scaffold(
       body: Center(
         child: SingleChildScrollView(
@@ -59,15 +59,15 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      setup ? 'Set admin password' : 'Admin login',
+                      _setup ? 'Admin account banayen' : 'Admin login',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      setup
-                          ? 'Pehli dafa apna password set karen. Ye password sirf aap ko pata hona chahiye — is ka koi default nahi hai aur koi reset link nahi hai, is liye ise mehfooz jagah note kar len.'
-                          : 'Portfolio update karne ke liye apna admin password likhen.',
+                      _setup
+                          ? 'Pehli dafa sirf ${AdminAuthService.adminEmail} ke liye apna password set karen. Koi default password nahi hai, is liye ise mehfooz jagah note kar len.'
+                          : 'Portfolio live update karne ke liye ${AdminAuthService.adminEmail} ka admin password likhen.',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
@@ -81,7 +81,7 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
                       ),
                       onSubmitted: (_) => _submit(auth),
                     ),
-                    if (setup) ...<Widget>[
+                    if (_setup) ...<Widget>[
                       const SizedBox(height: 12),
                       TextField(
                         controller: _confirm,
@@ -112,7 +112,18 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
                                 color: Colors.white,
                               ),
                             )
-                          : Text(setup ? 'Set password' : 'Login'),
+                          : Text(_setup ? 'Account banayen' : 'Login'),
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: _busy
+                          ? null
+                          : () => setState(() => _setup = !_setup),
+                      child: Text(
+                        _setup
+                            ? 'Account pehle se hai? Login karen'
+                            : 'Pehli dafa hai? Admin account banayen',
+                      ),
                     ),
                   ],
                 ),

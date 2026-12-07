@@ -96,7 +96,7 @@ class _SecurityTabState extends State<SecurityTab> {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Login 7 din tak yaad rehta hai. Log out karne ke baad dobara password likhna hoga.',
+            'Login Firebase se hota hai. Log out karne ke baad dobara password likhna hoga.',
             textAlign: TextAlign.center,
           ),
         ],

@@ -9,15 +9,22 @@ import 'entity_form_dialog.dart';
 class ProjectsEditor extends StatelessWidget {
   const ProjectsEditor({super.key});
 
-  Future<void> _edit(BuildContext context, AdminStore store,
-      [ProjectItem? existing, int? index]) async {
-    final Map<String, String>? values =
-        await showDialog<Map<String, String>>(
+  Future<void> _edit(
+    BuildContext context,
+    AdminStore store, [
+    ProjectItem? existing,
+    int? index,
+  ]) async {
+    final Map<String, String>? values = await showDialog<Map<String, String>>(
       context: context,
       builder: (BuildContext context) => EntityFormDialog(
         title: existing == null ? 'Add project' : 'Edit project',
         fields: <FormFieldDef>[
-          FormFieldDef(key: 'title', label: 'Title', initial: existing?.title ?? ''),
+          FormFieldDef(
+            key: 'title',
+            label: 'Title',
+            initial: existing?.title ?? '',
+          ),
           FormFieldDef(
             key: 'description',
             label: 'Description',
@@ -59,25 +66,26 @@ class ProjectsEditor extends StatelessWidget {
         .map((String e) => e.trim())
         .where((String e) => e.isNotEmpty)
         .toList();
-    final ProjectItem item = (existing ??
-            ProjectItem(
-              title: '',
-              description: '',
-              tech: <String>[],
-              featured: false,
-              image: '',
-              image2: '',
-              imageLabel: '',
-              liveUrl: '',
-            ))
-        .copyWith(
-      title: values['title'],
-      description: values['description'],
-      tech: tech,
-      image: values['image'],
-      imageLabel: values['imageLabel'],
-      liveUrl: values['liveUrl'],
-    );
+    final ProjectItem item =
+        (existing ??
+                ProjectItem(
+                  title: '',
+                  description: '',
+                  tech: <String>[],
+                  featured: false,
+                  image: '',
+                  image2: '',
+                  imageLabel: '',
+                  liveUrl: '',
+                ))
+            .copyWith(
+              title: values['title'],
+              description: values['description'],
+              tech: tech,
+              image: values['image'],
+              imageLabel: values['imageLabel'],
+              liveUrl: values['liveUrl'],
+            );
     if (index == null) {
       await store.addProject(item);
     } else {
@@ -127,12 +135,16 @@ class ProjectsEditor extends StatelessWidget {
                             width: 56,
                             height: 56,
                             fit: BoxFit.cover,
-                            errorBuilder: (BuildContext context, Object e,
-                                StackTrace? s) {
-                              return const CircleAvatar(
-                                child: Icon(Icons.apps),
-                              );
-                            },
+                            errorBuilder:
+                                (
+                                  BuildContext context,
+                                  Object e,
+                                  StackTrace? s,
+                                ) {
+                                  return const CircleAvatar(
+                                    child: Icon(Icons.apps),
+                                  );
+                                },
                           ),
                         ),
                   title: Text(project.title),

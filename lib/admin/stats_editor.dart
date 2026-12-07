@@ -9,10 +9,13 @@ import 'entity_form_dialog.dart';
 class StatsEditor extends StatelessWidget {
   const StatsEditor({super.key});
 
-  Future<void> _edit(BuildContext context, AdminStore store,
-      [StatItem? existing, int? index]) async {
-    final Map<String, String>? values =
-        await showDialog<Map<String, String>>(
+  Future<void> _edit(
+    BuildContext context,
+    AdminStore store, [
+    StatItem? existing,
+    int? index,
+  ]) async {
+    final Map<String, String>? values = await showDialog<Map<String, String>>(
       context: context,
       builder: (BuildContext context) => EntityFormDialog(
         title: existing == null ? 'Add stat' : 'Edit stat',
@@ -23,11 +26,15 @@ class StatsEditor extends StatelessWidget {
             initial: existing == null
                 ? ''
                 : (existing.decimals > 0
-                    ? existing.value.toStringAsFixed(existing.decimals)
-                    : existing.value.toStringAsFixed(0)),
+                      ? existing.value.toStringAsFixed(existing.decimals)
+                      : existing.value.toStringAsFixed(0)),
             number: true,
           ),
-          FormFieldDef(key: 'label', label: 'Label', initial: existing?.label ?? ''),
+          FormFieldDef(
+            key: 'label',
+            label: 'Label',
+            initial: existing?.label ?? '',
+          ),
           FormFieldDef(
             key: 'suffix',
             label: 'Suffix (optional)',
@@ -48,14 +55,14 @@ class StatsEditor extends StatelessWidget {
     }
     final double value = double.tryParse(values['value'] ?? '') ?? 0;
     final int decimals = int.tryParse(values['decimals'] ?? '') ?? 0;
-    final StatItem item = (existing ??
-            StatItem(value: 0, label: '', suffix: '', decimals: 0))
-        .copyWith(
-      value: value,
-      label: values['label'],
-      suffix: values['suffix'],
-      decimals: decimals.clamp(0, 2),
-    );
+    final StatItem item =
+        (existing ?? StatItem(value: 0, label: '', suffix: '', decimals: 0))
+            .copyWith(
+              value: value,
+              label: values['label'],
+              suffix: values['suffix'],
+              decimals: decimals.clamp(0, 2),
+            );
     if (index == null) {
       await store.addStat(item);
     } else {

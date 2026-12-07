@@ -36,7 +36,7 @@ class ExportTab extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Admin me ki gayi har change is browser me save rehti hai aur — jab portfolio aur admin aik hi website par hon — portfolio me foran nazar aati hai.\n\nPermanent save ke liye neeche Export dabayen. Download hui portfolio.json ko is project ke assets/data/portfolio.json se replace kar den, phir portfolio dobara build/run karen. Us ke baad changes har jagah, har browser me nazar aayengi.',
+            'Admin me ki gayi har change Firebase par live save hoti hai aur portfolio me sab ko foran nazar aati hai, bina dobara build kiye.\n\nNeeche Export sirf backup ke liye hai. Download hui portfolio.json ko mehfooz rakh len, ya zaroorat paray to assets/data/portfolio.json se replace kar den.',
           ),
           const SizedBox(height: 20),
           ElevatedButton.icon(
@@ -58,7 +58,7 @@ class ExportTab extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           const Text(
-            'Ye admin me ki gayi sab changes mita kar data ko wapas original portfolio.json par le aata hai.',
+            'Ye live data ko wapas original portfolio.json par le aata hai aur Firebase par live save kar deta hai.',
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(
@@ -68,7 +68,7 @@ class ExportTab extends StatelessWidget {
                 builder: (BuildContext context) => AlertDialog(
                   title: const Text('Reset to original?'),
                   content: const Text(
-                    'Admin me ki gayi sab changes delete ho jayengi.',
+                    'Live portfolio original data par wapas chala jayega.',
                   ),
                   actions: <Widget>[
                     TextButton(

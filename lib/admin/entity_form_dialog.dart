@@ -55,8 +55,9 @@ class _EntityFormDialogState extends State<EntityFormDialog> {
                     hintText: field.hint,
                   ),
                   maxLines: field.multiline ? 4 : 1,
-                  keyboardType:
-                      field.number ? TextInputType.number : TextInputType.text,
+                  keyboardType: field.number
+                      ? TextInputType.number
+                      : TextInputType.text,
                 ),
               );
             }).toList(),

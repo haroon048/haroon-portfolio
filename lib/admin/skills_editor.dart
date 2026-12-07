@@ -9,15 +9,22 @@ import 'entity_form_dialog.dart';
 class SkillsEditor extends StatelessWidget {
   const SkillsEditor({super.key});
 
-  Future<void> _edit(BuildContext context, AdminStore store,
-      [SkillItem? existing, int? index]) async {
-    final Map<String, String>? values =
-        await showDialog<Map<String, String>>(
+  Future<void> _edit(
+    BuildContext context,
+    AdminStore store, [
+    SkillItem? existing,
+    int? index,
+  ]) async {
+    final Map<String, String>? values = await showDialog<Map<String, String>>(
       context: context,
       builder: (BuildContext context) => EntityFormDialog(
         title: existing == null ? 'Add skill' : 'Edit skill',
         fields: <FormFieldDef>[
-          FormFieldDef(key: 'name', label: 'Skill', initial: existing?.name ?? ''),
+          FormFieldDef(
+            key: 'name',
+            label: 'Skill',
+            initial: existing?.name ?? '',
+          ),
           FormFieldDef(
             key: 'category',
             label: 'Category',
@@ -37,13 +44,12 @@ class SkillsEditor extends StatelessWidget {
       return;
     }
     final int level = int.tryParse(values['level'] ?? '') ?? 80;
-    final SkillItem item = (existing ??
-            SkillItem(name: '', category: '', level: 0))
-        .copyWith(
-      name: values['name'],
-      category: values['category'],
-      level: level.clamp(0, 100),
-    );
+    final SkillItem item =
+        (existing ?? SkillItem(name: '', category: '', level: 0)).copyWith(
+          name: values['name'],
+          category: values['category'],
+          level: level.clamp(0, 100),
+        );
     if (index == null) {
       await store.addSkill(item);
     } else {
