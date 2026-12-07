@@ -35,7 +35,7 @@ class StatsSection extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
-            mainAxisExtent: 142,
+            mainAxisExtent: 176,
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
           ),

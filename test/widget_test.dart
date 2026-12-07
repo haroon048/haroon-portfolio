@@ -1,8 +1,13 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haroon_portfolio/models/portfolio_data.dart';
 import 'package:haroon_portfolio/models/project_item.dart';
+import 'package:haroon_portfolio/screens/portfolio_home_screen.dart';
+import 'package:haroon_portfolio/services/portfolio_service.dart';
+import 'package:haroon_portfolio/theme/app_theme.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   test('Bundled data has exactly the five featured projects', () {
@@ -40,5 +45,51 @@ void main() {
     expect(migrated.projects.length, 5);
     expect(migrated.projects[1].title, 'ShopNest');
     expect(migrated.stats.first.value, 5);
+  });
+
+  testWidgets('Home renders bundled hero and projects visibly', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(1366, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final String source = File('assets/data/portfolio.json').readAsStringSync();
+    await tester.pumpWidget(
+      ChangeNotifierProvider<PortfolioService>(
+        create: (_) => PortfolioService(
+          remoteStream: const Stream<Map<String, dynamic>?>.empty(),
+          loadBundled: () async => source,
+        ),
+        child: MaterialApp(
+          theme: AppTheme.theme,
+          home: const PortfolioHomeScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Muhammad Haroon'), findsWidgets);
+    expect(find.text('Flutter Developer'), findsWidgets);
+    final Finder heroName = find.text('Muhammad Haroon').last;
+    expect(tester.getRect(heroName).top, lessThan(900));
+    final Finder heroFade = find.ancestor(
+      of: heroName,
+      matching: find.byType(FadeTransition),
+    );
+    expect(heroFade, findsWidgets);
+    expect(
+      (tester.widget<FadeTransition>(heroFade.first)).opacity.value,
+      1,
+    );
+    await tester.drag(
+      find.byType(SingleChildScrollView),
+      const Offset(0, -900),
+    );
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(tester.takeException(), isNull);
+    expect(find.text('TOMATODOC'), findsWidgets);
+    expect(find.text('ShopNest'), findsWidgets);
   });
 }

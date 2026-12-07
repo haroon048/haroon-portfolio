@@ -309,12 +309,14 @@ class _ProjectCardState extends State<ProjectCard> {
             side: BorderSide(color: _hovered ? AppTheme.teal : AppTheme.border),
           ),
           child: sideBySide
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Expanded(flex: 5, child: _cover()),
-                    Expanded(flex: 4, child: _body(context)),
-                  ],
+              ? IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(flex: 5, child: _cover()),
+                      Expanded(flex: 4, child: _body(context)),
+                    ],
+                  ),
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
