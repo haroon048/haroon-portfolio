@@ -1,20 +1,19 @@
 name: haroon_portfolio
-description: "Muhammad Haroon — Flutter Developer portfolio website."
+description: "Muhammad Haroon — Flutter Developer portfolio and separate admin panel."
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.13.4
 
 dependencies:
   flutter:
     sdk: flutter
   provider: ^6.1.2
+  shared_preferences: ^2.3.3
+  crypto: ^3.0.6
   url_launcher: ^6.3.1
-  google_fonts: ^6.2.1
   web: ^1.1.1
-  firebase_core: ^4.2.1
-  cloud_firestore: ^6.1.0
 
 dev_dependencies:
   flutter_test:
@@ -24,5 +23,12 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/images/
-    - assets/docs/
+    - assets/data/portfolio.json
+    - assets/images/profile.png
+    - assets/images/quickqo_home.png
+    - assets/images/quickqo_tools.png
+    - assets/images/tomatodoc_splash.webp
+    - assets/images/tomatodoc_scan.webp
+    - assets/images/tomatodoc_login.webp
+    - assets/images/luxora_logo.png
+    - assets/images/fieldproof_logo.png
