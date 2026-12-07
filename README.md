@@ -136,10 +136,10 @@ config in `lib/firebase_options.dart` is the real config from the console.
 
 The rules in `firestore.rules` were published in the Firebase Console on
 7 Dec 2026. The first admin login seeds the live document if needed, and
-every later edit is live. Bundled data is version 3: if the live document
-still holds an older project list, the portfolio displays the new seven
-projects immediately and the next admin login saves that migration live,
-keeping profile and skills edits.
+every later edit is live. Bundled data is version 4: if the live document
+still holds older data, the portfolio displays the new seven projects,
+latest experience and stats immediately and the next admin login saves
+that migration live, keeping profile and skills edits.
 
 ## Tech
 

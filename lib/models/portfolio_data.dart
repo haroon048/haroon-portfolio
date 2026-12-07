@@ -86,6 +86,12 @@ class PortfolioData {
       return this;
     }
     return copyWith(
+      profile: profile.copyWith(
+        about: profile.about
+            .replaceAll(' at 93.87% accuracy', '')
+            .replaceAll('93.87% accuracy', '')
+            .replaceAll('  ', ' '),
+      ),
       stats: bundled.stats,
       projects: bundled.projects,
       experience: bundled.experience,

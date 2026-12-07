@@ -1,13 +1,19 @@
 {
   "experience": [
     {
+      "description": "• Developing cross-platform mobile apps using Flutter, Dart and Provider state management\n• Working with Firebase Authentication, Cloud Firestore and Cloudinary for backend and media\n• Building real production features, fixing bugs and testing on real devices",
+      "period": "Oct 2026 – Present",
+      "place": "Dot Sinc, Rahim Yar Khan — Onsite Internship",
+      "role": "Flutter Developer Intern"
+    },
+    {
       "description": "Designing and shipping complete Flutter apps end to end — e-commerce, AI, field-work management and personal finance — with Firebase backends, clean MVC architecture and Provider state management. Every project is built to be updated without rewrites.",
       "period": "Ongoing",
       "place": "Independent projects & client work",
       "role": "Flutter Developer"
     },
     {
-      "description": "Built an AI plant-disease detection system: a Flutter app plus a FastAPI/TensorFlow backend (fine-tuned EfficientNet, 11 classes, 93.87% accuracy, 99.02% top-3), Firebase Auth with email-link verification, Firestore sync, Gemini validation, weather risk alerts and a farm analytics dashboard.",
+      "description": "Built an AI plant-disease detection system: a Flutter app plus a FastAPI/TensorFlow backend (fine-tuned EfficientNet, 11 classes), Firebase Auth with email-link verification, Firestore sync, Gemini validation, weather risk alerts and a farm analytics dashboard.",
       "period": "BSCS Final Year",
       "place": "KFUEIT Rahim Yar Khan",
       "role": "Final Year Project — TOMATODOC"
@@ -20,7 +26,7 @@
     }
   ],
   "profile": {
-    "about": "Final-year BSCS student at KFUEIT, Rahim Yar Khan, building production Flutter apps end to end — clean MVC architecture, Provider state management, Firebase backends and Python APIs. My final-year project TOMATODOC pairs a Flutter app with a TensorFlow model that detects 11 tomato leaf diseases at 93.87% accuracy. I care about apps that feel fast, look premium and are easy to keep updating.",
+    "about": "Final-year BSCS student at KFUEIT, Rahim Yar Khan, building production Flutter apps end to end — clean MVC architecture, Provider state management, Firebase backends and Python APIs. My final-year project TOMATODOC pairs a Flutter app with a TensorFlow model that detects 11 tomato leaf diseases. I care about apps that feel fast, look premium and are easy to keep updating.",
     "availability": "Open to Flutter projects & opportunities",
     "email": "haroonshahid685@gmail.com",
     "github": "https://github.com/haroon048",
@@ -36,7 +42,7 @@
     {
       "title": "TOMATODOC",
       "category": "AI · Final-Year Project",
-      "description": "Final-year project: AI tomato leaf disease detection. Snap a leaf photo and get an instant diagnosis across 11 disease classes with treatment guidance — plus My Plants tracking, care reminders, a farm analytics dashboard and weather-based disease risk alerts.",
+      "description": "Final-year project: AI tomato leaf disease detection. Snap a leaf photo and get an instant diagnosis across 11 disease classes at 93.87% accuracy with treatment guidance — plus My Plants tracking, care reminders, a farm analytics dashboard and weather-based disease risk alerts.",
       "featured": true,
       "image": "assets/images/tomatodoc_home.jpg",
       "image2": "assets/images/tomatodoc_scan.jpg",
@@ -202,12 +208,6 @@
       "suffix": ""
     },
     {
-      "value": 93.87,
-      "decimals": 2,
-      "label": "TOMATODOC model accuracy",
-      "suffix": "%"
-    },
-    {
       "value": 11,
       "label": "Disease classes detected",
       "suffix": ""
@@ -218,5 +218,5 @@
       "suffix": ""
     }
   ],
-  "dataVersion": 3
+  "dataVersion": 4
 }

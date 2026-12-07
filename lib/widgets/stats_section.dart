@@ -12,16 +12,19 @@ class StatsSection extends StatelessWidget {
   IconData _icon(int index) {
     return switch (index) {
       0 => Icons.apps_outlined,
-      1 => Icons.psychology_outlined,
-      2 => Icons.eco_outlined,
-      _ => Icons.shopping_bag_outlined,
+      1 => Icons.eco_outlined,
+      2 => Icons.shopping_bag_outlined,
+      _ => Icons.psychology_outlined,
     };
   }
 
   @override
   Widget build(BuildContext context) {
     final double width = MediaQuery.of(context).size.width;
-    final int columns = width > 900 ? 4 : (width > 560 ? 2 : 1);
+    final int desktopColumns = stats.isEmpty
+        ? 1
+        : (stats.length >= 4 ? 4 : stats.length);
+    final int columns = width > 900 ? desktopColumns : (width > 560 ? 2 : 1);
     return FadeIn(
       child: Container(
         padding: const EdgeInsets.all(10),

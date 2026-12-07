@@ -141,15 +141,6 @@ class HeroSection extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: -18,
-            bottom: 34,
-            child: _badge(
-              '93.87%',
-              'TOMATODOC accuracy',
-              Icons.psychology_outlined,
-            ),
-          ),
-          Positioned(
             right: -10,
             top: 26,
             child: _badge(
