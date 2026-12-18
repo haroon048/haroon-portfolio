@@ -102,12 +102,33 @@ Output: `build/web/` — upload that folder to any static host.
 Admin build (separate output):
 
 ```bash
-flutter build web --release --target lib/main_admin.dart --output build/web-admin
+flutter build web --release --target lib/main_admin.dart --base-href /admin/ --output build/web-admin
 ```
 
-Output: `build/web-admin/` — host it separately. It talks to the same
-Firestore document, so edits show live in the portfolio wherever it is
-hosted.
+Then copy the contents of `build/web-admin/` into `build/web/admin/`.
+It talks to the same Firestore document, so edits show live in the
+portfolio wherever it is hosted.
+
+## Deploy to Firebase Hosting
+
+Project `haroon-portfolio-99698` is set in `.firebaserc`, and
+`firebase.json` hosts `build/web` with the portfolio at `/` and the
+admin app at `/admin/` (admin rewrites are listed before the portfolio
+SPA rewrite, and static files are served before rewrites).
+
+After building both apps and copying the admin build into
+`build/web/admin/` as above, deploy with the Firebase CLI:
+
+```bash
+firebase deploy --only hosting
+```
+
+Expected URLs: `https://haroon-portfolio-99698.web.app/` and
+`https://haroon-portfolio-99698.web.app/admin/`.
+
+Alternatively, zip the contents of `build/web` (with `index.html` at
+the zip root and `admin/` inside) and drag-and-drop that zip in
+Firebase Console → Hosting.
 
 ## Screenshots — what is real and what is missing
 
