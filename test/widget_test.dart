@@ -117,9 +117,18 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Muhammad Haroon'), findsWidgets);
     expect(find.text('Flutter Developer'), findsWidgets);
+    expect(find.text('Portfolio.'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Portfolio'), findsWidgets);
+    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Skills'), findsWidgets);
+    expect(find.text('Experience'), findsWidgets);
+    expect(find.text('Contact'), findsWidgets);
+    expect(find.text("Hi, I'm"), findsOneWidget);
+    expect(find.text('Download CV'), findsOneWidget);
     expect(find.text('93.87%'), findsNothing);
     expect(find.text('TOMATODOC accuracy'), findsNothing);
-    final Finder heroName = find.text('Muhammad Haroon').last;
+    final Finder heroName = find.text('Muhammad Haroon').first;
     expect(tester.getRect(heroName).top, lessThan(900));
     final Finder heroFade = find.ancestor(
       of: heroName,
@@ -127,13 +136,28 @@ void main() {
     );
     expect(heroFade, findsWidgets);
     expect((tester.widget<FadeTransition>(heroFade.first)).opacity.value, 1);
-    await tester.drag(
-      find.byType(SingleChildScrollView),
-      const Offset(0, -900),
+    await tester.scrollUntilVisible(
+      find.text('My Portfolio'),
+      600,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.pump(const Duration(milliseconds: 900));
     expect(tester.takeException(), isNull);
+    expect(find.text('My Portfolio'), findsOneWidget);
     expect(find.text('TOMATODOC'), findsWidgets);
     expect(find.text('ShopNest'), findsWidgets);
+    expect(find.text('Sparkplate'), findsWidgets);
+    expect(find.text('ReNan'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('My Services'),
+      600,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(const Duration(milliseconds: 900));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Flutter App Development'), findsOneWidget);
+    expect(find.text('Firebase & Backend'), findsOneWidget);
+    expect(find.text('UI Design'), findsOneWidget);
+    expect(find.text('Bug Fixing'), findsOneWidget);
   });
 }

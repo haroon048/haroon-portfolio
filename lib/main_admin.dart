@@ -58,7 +58,7 @@ class AdminHome extends StatelessWidget {
     final AdminAuthService auth = context.watch<AdminAuthService>();
     if (!auth.ready) {
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator(color: AppTheme.teal)),
+        body: Center(child: CircularProgressIndicator(color: AppTheme.accent)),
       );
     }
     if (!auth.authenticated) {

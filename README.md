@@ -1,7 +1,8 @@
 # Haroon Portfolio — Flutter Web + Separate Admin Panel
 
-Muhammad Haroon — Flutter Developer portfolio. Dark premium slate-and-teal
-theme, animated hero, live counters, skills, projects, experience and contact.
+Muhammad Haroon — Flutter Developer portfolio. Near-black theme with a vivid purple accent and bundled Poppins font,
+hero with Download CV, portfolio grid, services, about, skills, experience
+and contact.
 The admin panel is a **separate app** (separate entry point
 `lib/main_admin.dart`) — it is NOT a button inside the portfolio. Admin edits
 save to **Firebase Firestore** and the portfolio shows them **live to
@@ -25,6 +26,8 @@ save to **Firebase Firestore** and the portfolio shows them **live to
 - `firestore.rules` + `firebase.json` — public read, admin-only write rules.
   These rules were published in the Firebase Console on 7 Dec 2026.
 - `assets/images/` — real screenshots and logos (see below).
+- `assets/fonts/` — bundled Poppins (SIL OFL 1.1, license included).
+- `assets/docs/Muhammad-Haroon-Flutter-CV.pdf` — CV served by Download CV.
 
 ## Run it — one step at a time
 

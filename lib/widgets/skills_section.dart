@@ -27,7 +27,7 @@ class SkillsSection extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: AppTheme.panelGradient,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.border),
       ),
       child: Column(
@@ -39,13 +39,13 @@ class SkillsSection extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0B2B33),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFF155E63)),
+                  color: const Color(0xFF1D1030),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: const Color(0xFF3B1D5E)),
                 ),
                 child: Icon(
                   _icon(category),
-                  color: AppTheme.tealLight,
+                  color: AppTheme.accentLight,
                   size: 22,
                 ),
               ),
@@ -102,7 +102,7 @@ class SkillsSection extends StatelessWidget {
         children: <Widget>[
           const SectionTitle(
             kicker: 'Skills',
-            title: 'What I work with',
+            title: 'My Skills',
             subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
           ),
           const SizedBox(height: 28),

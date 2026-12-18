@@ -11,46 +11,45 @@ class ProjectsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final double maxWidth = constraints.maxWidth;
-        final int columns = maxWidth > 860 ? 2 : 1;
-        const double spacing = 20;
-        final double cardWidth = (maxWidth - spacing * (columns - 1)) / columns;
-        final List<ProjectItem> rest = projects.length > 1
-            ? projects.sublist(1)
-            : <ProjectItem>[];
-        return FadeIn(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              const SectionTitle(
-                kicker: 'Projects',
-                title: 'Featured work',
-                subtitle: 'Seven real Flutter products — AI, e-commerce, field operations, personal finance, food and booking, built with Firebase backends and clean Provider architecture.',
-              ),
-              const SizedBox(height: 28),
-              if (projects.isNotEmpty)
-                ProjectCard(project: projects.first, large: true),
-              if (rest.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 20),
-                Wrap(
-                  spacing: spacing,
-                  runSpacing: spacing,
-                  children: rest
-                      .map(
-                        (ProjectItem project) => SizedBox(
-                          width: cardWidth,
-                          child: ProjectCard(project: project),
-                        ),
-                      )
-                      .toList(),
-                ),
-              ],
-            ],
+    return FadeIn(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          const Center(
+            child: SectionTitle(
+              kicker: 'Portfolio',
+              title: 'My Portfolio',
+              subtitle: 'Seven real Flutter products built with Firebase backends and clean Provider architecture.',
+              centered: true,
+            ),
           ),
-        );
-      },
+          const SizedBox(height: 44),
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final int columns = constraints.maxWidth > 1020
+                  ? 3
+                  : constraints.maxWidth > 640
+                  ? 2
+                  : 1;
+              const double spacing = 20;
+              final double cardWidth =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: projects
+                    .map(
+                      (ProjectItem project) => SizedBox(
+                        width: cardWidth,
+                        child: ProjectCard(project: project),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

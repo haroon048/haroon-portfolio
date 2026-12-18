@@ -17,203 +17,74 @@ class _ProjectCardState extends State<ProjectCard> {
   bool _hovered = false;
 
   Future<void> _openLive() async {
-    if (widget.project.liveUrl.isEmpty) {
-      return;
-    }
     final Uri uri = Uri.parse(widget.project.liveUrl);
     if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
+      await launchUrl(uri, webOnlyWindowName: '_blank');
     }
   }
 
-  Widget _phone(String path, double height) {
-    return Container(
-      width: height * 0.48,
-      height: height,
-      decoration: BoxDecoration(
-        color: const Color(0xFF050A14),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFF3A5878), width: 2),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: Color(0x80000000),
-            blurRadius: 22,
-            offset: Offset(0, 12),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Image.asset(
-          path,
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-          errorBuilder:
-              (BuildContext context, Object error, StackTrace? stack) {
-                return Container(
-                  color: AppTheme.surfaceLight,
-                  child: const Icon(
-                    Icons.image_not_supported,
-                    color: Colors.white54,
-                  ),
-                );
-              },
-        ),
-      ),
-    );
+  IconData get _icon {
+    final String category = widget.project.category.toLowerCase();
+    if (category.contains('food')) {
+      return Icons.restaurant_outlined;
+    }
+    if (category.contains('nanny') || category.contains('booking')) {
+      return Icons.child_care_outlined;
+    }
+    if (category.contains('finance')) {
+      return Icons.account_balance_wallet_outlined;
+    }
+    if (category.contains('field')) {
+      return Icons.assignment_turned_in_outlined;
+    }
+    if (category.contains('commerce')) {
+      return Icons.shopping_bag_outlined;
+    }
+    return Icons.eco_outlined;
   }
 
   Widget _cover() {
     final ProjectItem project = widget.project;
-    final double height = widget.large ? 320 : 258;
-    return Container(
-      height: height,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: <Color>[
-            Color(0xFF0C2B3A),
-            Color(0xFF10233F),
-            Color(0xFF172554),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: Stack(
-        children: <Widget>[
-          Positioned(
-            right: -40,
-            top: -60,
-            child: Container(
-              width: 190,
-              height: 190,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: <Color>[Color(0x402DD4BF), Colors.transparent],
+    if (project.image.isEmpty) {
+      return Container(
+        height: 230,
+        color: const Color(0xFF161616),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(_icon, color: AppTheme.accentLight, size: 56),
+              const SizedBox(height: 16),
+              Text(
+                project.title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
+            ],
+          ),
+        ),
+      );
+    }
+    return SizedBox(
+      height: 230,
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Image.asset(
+              project.image,
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
             ),
           ),
-          if (project.image.isEmpty)
-            Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Container(
-                    width: 92,
-                    height: 92,
-                    decoration: BoxDecoration(
-                      gradient: AppTheme.accentGradient,
-                      borderRadius: BorderRadius.circular(28),
-                      boxShadow: const <BoxShadow>[
-                        BoxShadow(
-                          color: Color(0x402DD4BF),
-                          blurRadius: 28,
-                          offset: Offset(0, 12),
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      project.category.contains('Food')
-                          ? Icons.restaurant
-                          : project.category.contains('Nanny')
-                          ? Icons.child_care
-                          : Icons.apps,
-                      color: const Color(0xFF04211D),
-                      size: 46,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    project.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          else
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 22),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Transform.rotate(
-                      angle: -0.025,
-                      child: _phone(project.image, height - 34),
-                    ),
-                    if (project.image2.isNotEmpty) ...<Widget>[
-                      const SizedBox(width: 18),
-                      Transform.translate(
-                        offset: const Offset(0, 18),
-                        child: Transform.rotate(
-                          angle: 0.025,
-                          child: _phone(project.image2, height - 34),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          if (project.category.isNotEmpty)
-            Positioned(
-              top: 14,
-              left: 14,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xE60A1428),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: const Color(0xFF2A5A68)),
-                ),
-                child: Text(
-                  project.category,
-                  style: const TextStyle(
-                    color: AppTheme.tealLight,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
-            ),
-          if (project.featured)
-            Positioned(
-              top: 14,
-              right: 14,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  gradient: AppTheme.accentGradient,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(Icons.star, size: 13, color: Color(0xFF04211D)),
-                    SizedBox(width: 5),
-                    Text(
-                      'Featured',
-                      style: TextStyle(
-                        color: Color(0xFF04211D),
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                  ],
-                ),
+          if (project.image2.isNotEmpty)
+            Expanded(
+              child: Image.asset(
+                project.image2,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
               ),
             ),
         ],
@@ -221,137 +92,92 @@ class _ProjectCardState extends State<ProjectCard> {
     );
   }
 
-  Widget _body(BuildContext context) {
-    final ProjectItem project = widget.project;
-    return Padding(
-      padding: const EdgeInsets.all(22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            project.title,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontSize: widget.large ? 26 : 21),
-          ),
-          const SizedBox(height: 9),
-          Text(
-            project.description,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: project.tech
-                .map(
-                  (String tag) => Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF0D1B31),
-                      borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: AppTheme.border),
-                    ),
-                    child: Text(
-                      tag,
-                      style: const TextStyle(
-                        color: AppTheme.textSecondary,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                )
-                .toList(),
-          ),
-          if (project.imageLabel.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 13),
-            Row(
-              children: <Widget>[
-                const Icon(
-                  Icons.photo_camera_outlined,
-                  size: 15,
-                  color: AppTheme.tealLight,
-                ),
-                const SizedBox(width: 7),
-                Expanded(
-                  child: Text(
-                    project.imageLabel,
-                    style: const TextStyle(
-                      color: AppTheme.textMuted,
-                      fontSize: 12,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-          if (project.liveUrl.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              onPressed: _openLive,
-              icon: const Icon(Icons.open_in_new, size: 16),
-              label: const Text('View live'),
-            ),
-          ],
-        ],
+  Widget _chip(String label, bool filled) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: filled ? AppTheme.accent : AppTheme.surfaceLight,
+        borderRadius: BorderRadius.circular(3),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11.5,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool sideBySide =
-        widget.large && MediaQuery.of(context).size.width > 860;
+    final ProjectItem project = widget.project;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 240),
-        curve: Curves.easeOut,
-        transform: Matrix4.translationValues(0, _hovered ? -6 : 0, 0),
+        duration: const Duration(milliseconds: 220),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26),
-          boxShadow: _hovered
-              ? const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x402DD4BF),
-                    blurRadius: 34,
-                    offset: Offset(0, 16),
-                  ),
-                ]
-              : const <BoxShadow>[
-                  BoxShadow(
-                    color: Color(0x33000000),
-                    blurRadius: 18,
-                    offset: Offset(0, 8),
-                  ),
-                ],
-        ),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(26),
-            side: BorderSide(color: _hovered ? AppTheme.teal : AppTheme.border),
+          color: AppTheme.surface,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: _hovered ? AppTheme.accent : AppTheme.border,
           ),
-          child: sideBySide
-              ? IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            _cover(),
+            Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
                     children: <Widget>[
-                      Expanded(flex: 5, child: _cover()),
-                      Expanded(flex: 4, child: _body(context)),
+                      if (project.category.isNotEmpty)
+                        _chip(project.category, true),
+                      if (project.featured) _chip('Featured', false),
                     ],
                   ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[_cover(), _body(context)],
-                ),
+                  const SizedBox(height: 16),
+                  Text(
+                    project.title,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    project.description,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 18),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: project.tech
+                        .map((String tech) => _chip(tech, false))
+                        .toList(),
+                  ),
+                  if (project.liveUrl.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 20),
+                    TextButton.icon(
+                      onPressed: _openLive,
+                      icon: const Icon(Icons.arrow_outward, size: 17),
+                      label: const Text('View Live'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppTheme.accentLight,
+                        padding: EdgeInsets.zero,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -25,7 +25,10 @@ class SkillBar extends StatelessWidget {
                 ),
               ),
             ),
-            Text('$level%', style: const TextStyle(color: AppTheme.tealLight)),
+            Text(
+              '$level%',
+              style: const TextStyle(color: AppTheme.accentLight),
+            ),
           ],
         ),
         const SizedBox(height: 6),
@@ -40,7 +43,9 @@ class SkillBar extends StatelessWidget {
                 value: fraction,
                 minHeight: 8,
                 backgroundColor: AppTheme.surfaceLight,
-                valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.teal),
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  AppTheme.accent,
+                ),
               );
             },
           ),

@@ -32,7 +32,7 @@ class AdminPanelScreen extends StatelessWidget {
           ],
           bottom: const TabBar(
             isScrollable: true,
-            indicatorColor: AppTheme.teal,
+            indicatorColor: AppTheme.accent,
             tabs: <Widget>[
               Tab(text: 'Profile'),
               Tab(text: 'Projects'),

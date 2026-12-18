@@ -28,7 +28,7 @@ class AnimatedCounter extends StatelessWidget {
             return Text(
               '${animated.toStringAsFixed(decimals)}$suffix',
               style: const TextStyle(
-                color: AppTheme.tealLight,
+                color: AppTheme.accentLight,
                 fontSize: 34,
                 fontWeight: FontWeight.w800,
               ),

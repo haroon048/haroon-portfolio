@@ -55,7 +55,7 @@ class _AdminAuthScreenState extends State<AdminAuthScreen> {
                     const Icon(
                       Icons.lock_outline,
                       size: 44,
-                      color: AppTheme.tealLight,
+                      color: AppTheme.accentLight,
                     ),
                     const SizedBox(height: 16),
                     Text(

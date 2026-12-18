@@ -7,56 +7,47 @@ class SectionTitle extends StatelessWidget {
     required this.kicker,
     required this.title,
     this.subtitle = '',
+    this.centered = false,
     super.key,
   });
   final String kicker;
   final String title;
   final String subtitle;
+  final bool centered;
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: centered
+          ? CrossAxisAlignment.center
+          : CrossAxisAlignment.start,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: const Color(0xFF0B2B33),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: const Color(0xFF155E63)),
-              ),
-              child: Text(
-                kicker.toUpperCase(),
-                style: const TextStyle(
-                  color: AppTheme.tealLight,
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1.8,
-                ),
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Container(
-                height: 1,
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: <Color>[AppTheme.teal, Colors.transparent],
-                  ),
-                ),
-              ),
-            ),
-          ],
+        Text(
+          kicker,
+          style: const TextStyle(
+            color: AppTheme.accentLight,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1.2,
+          ),
         ),
-        const SizedBox(height: 16),
-        Text(title, style: Theme.of(context).textTheme.headlineMedium),
+        const SizedBox(height: 10),
+        Text(
+          title,
+          textAlign: centered ? TextAlign.center : TextAlign.start,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+        const SizedBox(height: 14),
+        Container(width: 64, height: 3, color: AppTheme.accent),
         if (subtitle.isNotEmpty) ...<Widget>[
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
-            child: Text(subtitle, style: Theme.of(context).textTheme.bodyLarge),
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: Text(
+              subtitle,
+              textAlign: centered ? TextAlign.center : TextAlign.start,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
           ),
         ],
       ],

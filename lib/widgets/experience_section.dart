@@ -17,7 +17,7 @@ class ExperienceSection extends StatelessWidget {
         children: <Widget>[
           const SectionTitle(
             kicker: 'Experience',
-            title: 'Journey so far',
+            title: 'My Experience',
             subtitle: 'From BSCS at KFUEIT to shipping complete Flutter products with real backends.',
           ),
           const SizedBox(height: 28),
@@ -40,7 +40,7 @@ class ExperienceSection extends StatelessWidget {
                             width: 3,
                           ),
                           boxShadow: const <BoxShadow>[
-                            BoxShadow(color: Color(0x552DD4BF), blurRadius: 14),
+                            BoxShadow(color: Color(0x55A026E8), blurRadius: 14),
                           ],
                         ),
                       ),
@@ -58,7 +58,7 @@ class ExperienceSection extends StatelessWidget {
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
                           gradient: AppTheme.panelGradient,
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(6),
                           border: Border.all(color: AppTheme.border),
                         ),
                         child: Column(
@@ -79,16 +79,16 @@ class ExperienceSection extends StatelessWidget {
                                     vertical: 5,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFF0B2B33),
-                                    borderRadius: BorderRadius.circular(999),
+                                    color: const Color(0xFF1D1030),
+                                    borderRadius: BorderRadius.circular(3),
                                     border: Border.all(
-                                      color: const Color(0xFF155E63),
+                                      color: const Color(0xFF3B1D5E),
                                     ),
                                   ),
                                   child: Text(
                                     experience[i].period,
                                     style: const TextStyle(
-                                      color: AppTheme.tealLight,
+                                      color: AppTheme.accentLight,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -100,7 +100,7 @@ class ExperienceSection extends StatelessWidget {
                             Text(
                               experience[i].place,
                               style: const TextStyle(
-                                color: AppTheme.cyan,
+                                color: AppTheme.accentLight,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

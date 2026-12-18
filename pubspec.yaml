@@ -34,3 +34,15 @@ flutter:
     - assets/images/luxora_categories.jpg
     - assets/images/fieldproof_home.jpg
     - assets/images/expense_home.png
+    - assets/docs/Muhammad-Haroon-Flutter-CV.pdf
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
