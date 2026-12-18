@@ -79,7 +79,7 @@ The admin opens on its own page. It is a different app from the portfolio.
 
 ## How a live edit reaches the portfolio
 
-- Edit anything in the admin (Profile, Projects, Skills, Experience, Stats)
+- Edit anything in the admin (Profile, Projects, Skills, Experience). The portfolio home has no stats strip; hover animations (project image zoom, card lift/glow, service card invert) and scroll-reveal animations run throughout.
   and save. The change is written to Firestore `portfolio/main`.
 - The portfolio listens to that document live, so every visitor sees the
   change straight away — **no rebuild, no re-deploy, no export needed**.

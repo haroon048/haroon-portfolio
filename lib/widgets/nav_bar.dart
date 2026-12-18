@@ -12,6 +12,8 @@ class NavBar extends StatefulWidget {
 
 class _NavBarState extends State<NavBar> {
   String _active = 'home';
+  String _hovered = '';
+  bool _logoHovered = false;
   static const List<(String, String)> _items = <(String, String)>[
     ('Home', 'home'),
     ('Portfolio', 'projects'),
@@ -28,20 +30,43 @@ class _NavBarState extends State<NavBar> {
 
   Widget _link(String label, String section) {
     final bool active = _active == section;
-    return Material(
-      color: active ? AppTheme.accent : Colors.transparent,
-      borderRadius: BorderRadius.circular(2),
-      child: InkWell(
-        onTap: () => _go(section),
-        borderRadius: BorderRadius.circular(2),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-          child: Text(
-            label,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+    final bool hovered = _hovered == section;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = section),
+      onExit: (_) => setState(() => _hovered = ''),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic,
+        transform: Matrix4.identity()
+          ..translateByDouble(0, hovered && !active ? -3 : 0, 0, 1),
+        decoration: BoxDecoration(
+          color: active
+              ? AppTheme.accent
+              : (hovered ? const Color(0xFF3B1D5E) : Colors.transparent),
+          borderRadius: BorderRadius.circular(2),
+          boxShadow: hovered
+              ? const <BoxShadow>[
+                  BoxShadow(color: Color(0x59A026E8), blurRadius: 18),
+                ]
+              : const <BoxShadow>[],
+        ),
+        child: InkWell(
+          onTap: () => _go(section),
+          borderRadius: BorderRadius.circular(2),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+            child: AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 280),
+              style: TextStyle(
+                color: hovered && !active ? AppTheme.accentLight : Colors.white,
+                fontSize: 15,
+                fontWeight: active || hovered
+                    ? FontWeight.w600
+                    : FontWeight.w400,
+                fontFamily: 'Poppins',
+              ),
+              child: Text(label),
             ),
           ),
         ),
@@ -57,15 +82,22 @@ class _NavBarState extends State<NavBar> {
       padding: EdgeInsets.symmetric(horizontal: narrow ? 20 : 48, vertical: 18),
       child: Row(
         children: <Widget>[
-          InkWell(
-            onTap: () => _go('home'),
-            child: const Text(
-              'Portfolio.',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.3,
+          MouseRegion(
+            cursor: SystemMouseCursors.click,
+            onEnter: (_) => setState(() => _logoHovered = true),
+            onExit: (_) => setState(() => _logoHovered = false),
+            child: InkWell(
+              onTap: () => _go('home'),
+              child: AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 280),
+                style: TextStyle(
+                  color: _logoHovered ? AppTheme.accentLight : Colors.white,
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.3,
+                  fontFamily: 'Poppins',
+                ),
+                child: const Text('Portfolio.'),
               ),
             ),
           ),

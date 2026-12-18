@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:haroon_portfolio/models/portfolio_data.dart';
@@ -7,6 +8,10 @@ import 'package:haroon_portfolio/models/project_item.dart';
 import 'package:haroon_portfolio/screens/portfolio_home_screen.dart';
 import 'package:haroon_portfolio/services/portfolio_service.dart';
 import 'package:haroon_portfolio/theme/app_theme.dart';
+import 'package:haroon_portfolio/widgets/hover_lift.dart';
+import 'package:haroon_portfolio/widgets/project_card.dart';
+import 'package:haroon_portfolio/widgets/reveal_on_scroll.dart';
+import 'package:haroon_portfolio/widgets/service_card.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -113,7 +118,8 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 1000));
     expect(tester.takeException(), isNull);
     expect(find.text('Muhammad Haroon'), findsWidgets);
     expect(find.text('Flutter Developer'), findsWidgets);
@@ -126,6 +132,11 @@ void main() {
     expect(find.text('Contact'), findsWidgets);
     expect(find.text("Hi, I'm"), findsOneWidget);
     expect(find.text('Download CV'), findsOneWidget);
+    expect(find.text('Featured projects'), findsNothing);
+    expect(find.text('Disease classes detected'), findsNothing);
+    expect(find.text('LUXORA app screens'), findsNothing);
+    expect(find.byType(RevealOnScroll), findsWidgets);
+    expect(find.byType(HoverLift), findsWidgets);
     expect(find.text('93.87%'), findsNothing);
     expect(find.text('TOMATODOC accuracy'), findsNothing);
     final Finder heroName = find.text('Muhammad Haroon').first;
@@ -141,9 +152,44 @@ void main() {
       600,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 1000));
     expect(tester.takeException(), isNull);
     expect(find.text('My Portfolio'), findsOneWidget);
+    final Finder projectReveal = find.ancestor(
+      of: find.byType(ProjectCard).first,
+      matching: find.byType(RevealOnScroll),
+    );
+    expect(projectReveal, findsWidgets);
+    final Finder projectOpacity = find.ancestor(
+      of: find.byType(ProjectCard).first,
+      matching: find.byType(Opacity),
+    );
+    expect(
+      tester
+          .widgetList<Opacity>(projectOpacity)
+          .any((Opacity opacity) => opacity.opacity == 1),
+      isTrue,
+    );
+    final TestGesture hover = await tester.createGesture(
+      kind: PointerDeviceKind.mouse,
+    );
+    await hover.addPointer(
+      location: tester.getCenter(find.byType(ProjectCard).first),
+    );
+    await hover.moveTo(tester.getCenter(find.byType(ProjectCard).first));
+    await tester.pump(const Duration(milliseconds: 500));
+    final Finder coverScale = find.descendant(
+      of: find.byType(ProjectCard).first,
+      matching: find.byType(AnimatedScale),
+    );
+    expect(coverScale, findsWidgets);
+    expect(
+      tester.widget<AnimatedScale>(coverScale.first).scale,
+      greaterThan(1.05),
+    );
+    await hover.removePointer();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('TOMATODOC'), findsWidgets);
     expect(find.text('ShopNest'), findsWidgets);
     expect(find.text('Sparkplate'), findsWidgets);
@@ -153,11 +199,45 @@ void main() {
       600,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 1000));
     expect(tester.takeException(), isNull);
     expect(find.text('Flutter App Development'), findsOneWidget);
     expect(find.text('Firebase & Backend'), findsOneWidget);
     expect(find.text('UI Design'), findsOneWidget);
     expect(find.text('Bug Fixing'), findsOneWidget);
+    final TestGesture serviceHover = await tester.createGesture(
+      kind: PointerDeviceKind.mouse,
+    );
+    await serviceHover.addPointer(
+      location: tester.getCenter(find.byType(ServiceCard).first),
+    );
+    await serviceHover.moveTo(tester.getCenter(find.byType(ServiceCard).first));
+    await tester.pump(const Duration(milliseconds: 500));
+    final Finder serviceContainer = find.descendant(
+      of: find.byType(ServiceCard).first,
+      matching: find.byType(AnimatedContainer),
+    );
+    expect(
+      tester
+          .widget<AnimatedContainer>(serviceContainer.first)
+          .transform!
+          .getTranslation()
+          .y,
+      closeTo(-10, 0.01),
+    );
+    await serviceHover.removePointer();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.scrollUntilVisible(
+      find.text('My Experience'),
+      600,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('Dot Sinc'), findsWidgets);
+    await tester.pump(const Duration(seconds: 5));
+    expect(tester.takeException(), isNull);
   });
 }

@@ -20,13 +20,13 @@ class _FadeInState extends State<FadeIn> with SingleTickerProviderStateMixin {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 700),
+      duration: const Duration(milliseconds: 800),
     );
-    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
+    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
     _offset = Tween<Offset>(
-      begin: const Offset(0, 0.06),
+      begin: const Offset(0, 0.09),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     Future<void>.delayed(widget.delay, () {
       if (mounted) {
         _controller.forward();
@@ -44,7 +44,13 @@ class _FadeInState extends State<FadeIn> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _opacity,
-      child: SlideTransition(position: _offset, child: widget.child),
+      child: SlideTransition(
+        position: _offset,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.97, end: 1).animate(_opacity),
+          child: widget.child,
+        ),
+      ),
     );
   }
 }

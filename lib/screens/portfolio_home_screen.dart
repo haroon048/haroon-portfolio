@@ -12,7 +12,6 @@ import '../widgets/nav_bar.dart';
 import '../widgets/projects_section.dart';
 import '../widgets/services_section.dart';
 import '../widgets/skills_section.dart';
-import '../widgets/stats_section.dart';
 
 class PortfolioHomeScreen extends StatefulWidget {
   const PortfolioHomeScreen({super.key});
@@ -99,9 +98,7 @@ class _PortfolioHomeScreenState extends State<PortfolioHomeScreen> {
                             onNavigate: _navigate,
                           ),
                         ),
-                        const SizedBox(height: 56),
-                        StatsSection(stats: data.stats),
-                        const SizedBox(height: 96),
+                        const SizedBox(height: 72),
                         Container(
                           key: _projectsKey,
                           child: ProjectsSection(projects: data.projects),

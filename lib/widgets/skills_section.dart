@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../models/skill_item.dart';
 import '../theme/app_theme.dart';
-import 'fade_in.dart';
+import 'hover_lift.dart';
+import 'reveal_on_scroll.dart';
 import 'section_title.dart';
 import 'skill_bar.dart';
 
@@ -23,49 +24,53 @@ class SkillsSection extends StatelessWidget {
     final List<SkillItem> items = skills
         .where((SkillItem s) => s.category == category)
         .toList();
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: AppTheme.panelGradient,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppTheme.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
+    return RevealOnScroll(
+      child: HoverLift(
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            gradient: AppTheme.panelGradient,
+            borderRadius: BorderRadius.circular(6),
+            border: Border.all(color: AppTheme.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1D1030),
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: const Color(0xFF3B1D5E)),
-                ),
-                child: Icon(
-                  _icon(category),
-                  color: AppTheme.accentLight,
-                  size: 22,
-                ),
+              Row(
+                children: <Widget>[
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1D1030),
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: const Color(0xFF3B1D5E)),
+                    ),
+                    child: Icon(
+                      _icon(category),
+                      color: AppTheme.accentLight,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      category,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  category,
-                  style: Theme.of(context).textTheme.titleLarge,
+              const SizedBox(height: 20),
+              ...items.map(
+                (SkillItem item) => Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: SkillBar(name: item.name, level: item.level),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          ...items.map(
-            (SkillItem item) => Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: SkillBar(name: item.name, level: item.level),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -96,29 +101,27 @@ class SkillsSection extends StatelessWidget {
           .toList();
     }
 
-    return FadeIn(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          const SectionTitle(
-            kicker: 'Skills',
-            title: 'My Skills',
-            subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
-          ),
-          const SizedBox(height: 28),
-          if (wide)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(child: Column(children: spaced(left))),
-                const SizedBox(width: 18),
-                Expanded(child: Column(children: spaced(right))),
-              ],
-            )
-          else
-            Column(children: spaced(left)),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        const SectionTitle(
+          kicker: 'Skills',
+          title: 'My Skills',
+          subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
+        ),
+        const SizedBox(height: 28),
+        if (wide)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Expanded(child: Column(children: spaced(left))),
+              const SizedBox(width: 18),
+              Expanded(child: Column(children: spaced(right))),
+            ],
+          )
+        else
+          Column(children: spaced(left)),
+      ],
     );
   }
 }

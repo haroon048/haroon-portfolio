@@ -46,14 +46,21 @@ class _ProjectCardState extends State<ProjectCard> {
   Widget _cover() {
     final ProjectItem project = widget.project;
     if (project.image.isEmpty) {
-      return Container(
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
         height: 230,
-        color: const Color(0xFF161616),
+        color: _hovered ? const Color(0xFF24103D) : const Color(0xFF161616),
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(_icon, color: AppTheme.accentLight, size: 56),
+              AnimatedScale(
+                scale: _hovered ? 1.22 : 1,
+                duration: const Duration(milliseconds: 320),
+                curve: Curves.easeOutBack,
+                child: Icon(_icon, color: AppTheme.accentLight, size: 56),
+              ),
               const SizedBox(height: 16),
               Text(
                 project.title,
@@ -70,34 +77,48 @@ class _ProjectCardState extends State<ProjectCard> {
     }
     return SizedBox(
       height: 230,
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: Image.asset(
-              project.image,
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-            ),
-          ),
-          if (project.image2.isNotEmpty)
-            Expanded(
-              child: Image.asset(
-                project.image2,
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
+      child: ClipRect(
+        child: AnimatedScale(
+          scale: _hovered ? 1.09 : 1,
+          duration: const Duration(milliseconds: 380),
+          curve: Curves.easeOutCubic,
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Image.asset(
+                  project.image,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                ),
               ),
-            ),
-        ],
+              if (project.image2.isNotEmpty)
+                Expanded(
+                  child: Image.asset(
+                    project.image2,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _chip(String label, bool filled) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: filled ? AppTheme.accent : AppTheme.surfaceLight,
+        color: filled
+            ? AppTheme.accent
+            : (_hovered ? const Color(0xFF3B1D5E) : AppTheme.surfaceLight),
         borderRadius: BorderRadius.circular(3),
+        border: Border.all(
+          color: _hovered ? AppTheme.accentLight : Colors.transparent,
+        ),
       ),
       child: Text(
         label,
@@ -114,16 +135,34 @@ class _ProjectCardState extends State<ProjectCard> {
   Widget build(BuildContext context) {
     final ProjectItem project = widget.project;
     return MouseRegion(
+      cursor: project.liveUrl.isNotEmpty
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.basic,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+        transform: Matrix4.identity()
+          ..translateByDouble(0, _hovered ? -10 : 0, 0, 1)
+          ..scaleByDouble(_hovered ? 1.025 : 1, _hovered ? 1.025 : 1, 1, 1),
+        transformAlignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppTheme.surface,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: _hovered ? AppTheme.accent : AppTheme.border,
+            width: _hovered ? 1.6 : 1,
           ),
+          boxShadow: _hovered
+              ? const <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x73A026E8),
+                    blurRadius: 34,
+                    offset: Offset(0, 18),
+                  ),
+                ]
+              : const <BoxShadow>[],
         ),
         clipBehavior: Clip.antiAlias,
         child: Column(
@@ -145,9 +184,14 @@ class _ProjectCardState extends State<ProjectCard> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    project.title,
-                    style: Theme.of(context).textTheme.titleLarge,
+                  AnimatedDefaultTextStyle(
+                    duration: const Duration(milliseconds: 300),
+                    style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                      color: _hovered
+                          ? AppTheme.accentLight
+                          : AppTheme.textPrimary,
+                    ),
+                    child: Text(project.title),
                   ),
                   const SizedBox(height: 10),
                   Text(
