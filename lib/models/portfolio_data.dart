@@ -85,13 +85,20 @@ class PortfolioData {
     if (dataVersion >= bundled.dataVersion) {
       return this;
     }
+    final bool aboutClaimsMl =
+        profile.about.contains('TensorFlow') ||
+        profile.about.contains(' ML ') ||
+        profile.about.contains(' AI ');
     return copyWith(
       profile: profile.copyWith(
-        about: profile.about
-            .replaceAll(' at 93.87% accuracy', '')
-            .replaceAll('93.87% accuracy', '')
-            .replaceAll('  ', ' '),
+        about: aboutClaimsMl
+            ? bundled.profile.about
+            : profile.about
+                  .replaceAll(' at 93.87% accuracy', '')
+                  .replaceAll('93.87% accuracy', '')
+                  .replaceAll('  ', ' '),
       ),
+      skills: bundled.skills,
       stats: bundled.stats,
       projects: bundled.projects,
       experience: bundled.experience,

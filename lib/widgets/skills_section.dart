@@ -15,7 +15,6 @@ class SkillsSection extends StatelessWidget {
     return switch (category) {
       'Mobile Development' => Icons.phone_iphone_outlined,
       'Backend & Cloud' => Icons.cloud_outlined,
-      'AI & ML' => Icons.psychology_outlined,
       _ => Icons.build_outlined,
     };
   }
@@ -107,7 +106,7 @@ class SkillsSection extends StatelessWidget {
         const SectionTitle(
           kicker: 'Skills',
           title: 'My Skills',
-          subtitle: 'Flutter first — with the Firebase, Python and ML pieces that turn an app into a finished product.',
+          subtitle: 'Flutter first — with the Firebase and Python pieces that turn an app into a finished product.',
         ),
         const SizedBox(height: 28),
         if (wide)

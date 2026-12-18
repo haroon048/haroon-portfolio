@@ -18,7 +18,7 @@ void main() {
   test('Bundled data has exactly the seven featured projects', () {
     final String source = File('assets/data/portfolio.json').readAsStringSync();
     final PortfolioData data = PortfolioData.fromJsonString(source);
-    expect(data.dataVersion, 4);
+    expect(data.dataVersion, 5);
     expect(
       data.projects.map((ProjectItem project) => project.title).toList(),
       <String>[
@@ -38,6 +38,19 @@ void main() {
       'LUXORA app screens',
     ]);
     expect(data.profile.about, isNot(contains('93.87')));
+    expect(data.profile.about, isNot(contains('TensorFlow')));
+    expect(
+      data.skills.map((skill) => skill.name).join(' '),
+      isNot(contains('TensorFlow')),
+    );
+    expect(
+      data.skills.map((skill) => skill.category).join(' '),
+      isNot(contains('AI & ML')),
+    );
+    expect(
+      data.experience.map((item) => item.description).join(' '),
+      isNot(contains('TensorFlow')),
+    );
     expect(data.experience.first.role, 'Flutter Developer Intern');
     expect(
       data.experience.first.place,
@@ -79,13 +92,17 @@ void main() {
 
   test('Old live data migrates projects and stats, keeps profile', () {
     const String oldSource =
-        '{"dataVersion":3,"profile":{"name":"Edited Name","role":"Flutter Developer","tagline":"t","about":"Detects diseases at 93.87% accuracy.","location":"Sadiqabad","email":"e","phone":"p","github":"g","linkedin":"l","availability":"Open","photo":""},"stats":[{"value":93.87,"label":"TOMATODOC model accuracy","suffix":"%"}],"skills":[],"projects":[{"title":"Quickqo","description":"d","tech":[],"featured":true,"image":"","image2":"","imageLabel":"","liveUrl":""}],"experience":[]}';
+        '{"dataVersion":4,"profile":{"name":"Edited Name","role":"Flutter Developer","tagline":"t","about":"Detects diseases at 93.87% accuracy.","location":"Sadiqabad","email":"e","phone":"p","github":"g","linkedin":"l","availability":"Open","photo":""},"stats":[{"value":93.87,"label":"TOMATODOC model accuracy","suffix":"%"}],"skills":[{"category":"AI & ML","level":80,"name":"TensorFlow · ML Integration"}],"projects":[{"title":"Quickqo","description":"d","tech":[],"featured":true,"image":"","image2":"","imageLabel":"","liveUrl":""}],"experience":[]}';
     final String bundledSource = File('assets/data/portfolio.json')
         .readAsStringSync();
     final PortfolioData migrated = PortfolioData.fromJsonString(oldSource)
         .migratedWith(PortfolioData.fromJsonString(bundledSource));
-    expect(migrated.dataVersion, 4);
+    expect(migrated.dataVersion, 5);
     expect(migrated.profile.about, isNot(contains('93.87')));
+    expect(
+      migrated.skills.map((skill) => skill.name).join(' '),
+      isNot(contains('TensorFlow')),
+    );
     expect(migrated.experience.first.role, 'Flutter Developer Intern');
     expect(migrated.experience.first.place, contains('Dot Sinc'));
     expect(migrated.stats.length, 3);
